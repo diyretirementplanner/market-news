@@ -1,13 +1,17 @@
 name: Update market archive
 on:
   schedule:
-    - cron: "0 13 * * *"   # daily 14:00 UTC; weekly snapshot is taken on Saturdays
+    - cron: "0 13 * * *"   # daily 13:00 UTC; snapshots yesterday, weekly snapshot on Saturdays
   workflow_dispatch:
     inputs:
       force_weekly:
         description: "Take a weekly snapshot now"
         type: boolean
         default: false
+      backfill_days:
+        description: "Backfill sentiment history for this many days (e.g. 365); leave blank normally"
+        type: string
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -23,6 +27,7 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BACKFILL_DAYS: ${{ inputs.backfill_days }}
           FORCE_WEEKLY: ${{ inputs.force_weekly && '1' || '' }}
         run: python tools/run.py daily
       - name: Commit changes
