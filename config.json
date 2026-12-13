@@ -1,0 +1,30 @@
+{
+  "site_title": "Market Week in Review",
+  "top_n": 12,
+  "keep_days": 3,
+  "gemini_model": "gemini-flash-latest",
+  "feeds": [
+    {"name": "Federal Reserve", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "weight": 4},
+    {"name": "BLS", "url": "https://www.bls.gov/feed/bls_latest.rss", "weight": 3},
+    {"name": "CNBC", "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html", "weight": 1},
+    {"name": "CNBC Top News", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "weight": 0},
+    {"name": "MarketWatch", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "weight": 1},
+    {"name": "Yahoo Finance", "url": "https://finance.yahoo.com/news/rssindex", "weight": 0},
+    {"name": "NYT Business", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "weight": 1}
+  ],
+  "keywords": {
+    "fed": 3, "federal reserve": 3, "rate hike": 3, "rate cut": 3, "inflation": 3, "cpi": 3,
+    "jobs report": 3, "payrolls": 3, "gdp": 2, "treasury": 2, "yield": 2, "recession": 2,
+    "stocks": 2, "wall street": 2, "s&p 500": 2, "nasdaq": 2, "dow": 2, "earnings": 2,
+    "oil": 2, "gold": 1, "bitcoin": 1, "tariff": 2, "ai": 1, "bank": 1, "ipo": 1
+  },
+  "markets": [
+    {"id": "sp500", "label": "S&P 500", "fred": "SP500", "kind": "index"},
+    {"id": "dow", "label": "Dow Jones", "fred": "DJIA", "kind": "index"},
+    {"id": "nasdaq", "label": "Nasdaq Composite", "fred": "NASDAQCOM", "kind": "index"},
+    {"id": "vix", "label": "VIX", "fred": "VIXCLS", "kind": "price"},
+    {"id": "us10y", "label": "10-year Treasury yield", "fred": "DGS10", "kind": "yield"},
+    {"id": "wti", "label": "WTI crude ($/bbl)", "fred": "DCOILWTICO", "kind": "price"},
+    {"id": "btc", "label": "Bitcoin ($)", "fred": "CBBTCUSD", "kind": "price"}
+  ]
+}
