@@ -381,14 +381,58 @@ def sentiment_block(day, rec=None):
             '0 = extreme fear, 100 = extreme greed, then averaged.</p>')
 
 
-def spark(n=90):
-    items = sorted(SENT.items())[-n:]
+SPARK_JS = r"""
+(function(){
+const D=__DATA__, Z=__ZONES__, M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const box=document.getElementById('sc'), tip=document.getElementById('sctip');
+const W=720,H=280,L=34,R=12,T=12,B=30; let range=90;
+const lab=v=>v<25?'Extreme fear':v<45?'Fear':v<=55?'Neutral':v<=75?'Greed':'Extreme greed';
+const fmt=d=>{const t=new Date(d+'T12:00:00Z');return t.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})};
+function draw(){
+  const d=D.slice(-range), n=d.length, iw=W-L-R;
+  const x=i=>L+(n<2?0:i*iw/(n-1)), y=v=>T+(100-v)*(H-T-B)/100;
+  let s='';
+  Z.forEach(z=>{s+='<rect x="'+L+'" y="'+y(z[1])+'" width="'+iw+'" height="'+(y(z[0])-y(z[1]))+'" fill="'+z[2]+'" opacity=".14"/>'});
+  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+v+'</text>'});
+  let last=-99;
+  d.forEach((r,i)=>{const m=r[0].slice(0,7);if(i===0||m!==d[i-1][0].slice(0,7)){
+    const mo=+m.slice(5)-1, lbl=M[mo]+((mo===0||i===0)?" '"+m.slice(2,4):'');
+    s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--line)" stroke-dasharray="2 3"/>';
+    if(x(i)-last>34){s+='<text x="'+x(i)+'" y="'+(H-10)+'" font-size="11" fill="var(--mute)" text-anchor="'+(i===0?'start':'middle')+'">'+lbl+'</text>';last=x(i);}}});
+  s+='<polyline fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" points="'+d.map((r,i)=>x(i).toFixed(1)+','+y(r[1]).toFixed(1)).join(' ')+'"/>';
+  s+='<line id="scx" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-opacity=".5" visibility="hidden"/><circle id="scd" r="4.5" fill="var(--acc)" stroke="var(--card)" stroke-width="2" visibility="hidden"/>';
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="touch-action:pan-y;display:block" role="img" aria-label="Sentiment history">'+s+'</svg>';
+  const svg=box.firstChild, cx=svg.querySelector('#scx'), cd=svg.querySelector('#scd');
+  function move(e){const r=svg.getBoundingClientRect(), px=(e.clientX-r.left)*W/r.width;
+    const i=Math.max(0,Math.min(n-1,Math.round((px-L)/iw*(n-1)))), v=d[i];
+    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cd.setAttribute('cx',x(i));cd.setAttribute('cy',y(v[1]));
+    cx.setAttribute('visibility','visible');cd.setAttribute('visibility','visible');
+    tip.innerHTML='<b>'+fmt(v[0])+'</b><br>'+Math.round(v[1])+' · '+lab(v[1]);tip.style.display='block';
+    const bx=box.getBoundingClientRect(), tx=e.clientX-bx.left;
+    tip.style.left=Math.min(Math.max(tx-70,0),bx.width-150)+'px';tip.style.top='4px';}
+  function out(){cx.setAttribute('visibility','hidden');cd.setAttribute('visibility','hidden');tip.style.display='none';}
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',out);
+}
+document.querySelectorAll('#scbtn button').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.n;
+  document.querySelectorAll('#scbtn button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();}));
+draw();
+})();
+"""
+
+
+def spark(max_points=400):
+    items = sorted(SENT.items())[-max_points:]
     if len(items) < 3:
         return ""
-    pts = " ".join(f"{i * 400 / (len(items) - 1):.1f},{60 - v['score'] * 0.6:.1f}" for i, (_, v) in enumerate(items))
-    return (f'<h2>Sentiment, last {len(items)} trading days</h2><div class="card"><svg viewBox="0 0 400 60" width="100%" preserveAspectRatio="none" role="img" aria-label="Sentiment trend">'
-            f'<line x1="0" y1="30" x2="400" y2="30" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4"/>'
-            f'<polyline points="{pts}" fill="none" stroke="var(--acc)" stroke-width="2"/></svg></div>')
+    data = json.dumps([[d, v["score"]] for d, v in items], separators=(",", ":"))
+    zones = json.dumps([[a, b, c] for a, b, c in ZONES])
+    btn = "".join(f'<button data-n="{n}" aria-pressed="{"true" if n == 90 else "false"}">{t}</button>'
+                  for n, t in ((90, "90D"), (180, "6M"), (252, "1Y"), (9999, "All")))
+    return ('<h2>Sentiment history</h2><div class="card" style="position:relative">'
+            f'<div id="scbtn" class="btns">{btn}</div><div id="sc" style="position:relative"></div><div id="sctip" class="tip"></div>'
+            '<noscript><p class="src">Enable JavaScript to see the interactive chart.</p></noscript>'
+            '<p class="src">Hover or tap the line for daily values. Shaded bands: extreme fear (0–25), fear, neutral (45–55), greed, extreme greed (75–100).</p></div>'
+            f'<script>{SPARK_JS.replace("__DATA__", data).replace("__ZONES__", zones)}</script>')
 
 
 def sent_line(start, end):
@@ -409,7 +453,7 @@ nav{font:.9rem system-ui,sans-serif}nav a{margin-right:14px}a{color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font:.9rem system-ui,sans-serif;background:var(--card);border:1px solid var(--line)}
 th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-size:.75rem;text-transform:uppercase}
-.up{color:var(--up)}.down{color:var(--down)}.src{font:.8rem system-ui,sans-serif;color:var(--mute)}li{margin:.4rem 0}"""
+.btns{display:flex;gap:6px;margin-bottom:8px}.btns button{font:600 .8rem system-ui,sans-serif;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}.btns button[aria-pressed=true]{background:var(--acc);color:var(--card)}.tip{display:none;position:absolute;top:4px;width:150px;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:.8rem system-ui,sans-serif;z-index:2;margin-top:34px}.up{color:var(--up)}.down{color:var(--down)}.src{font:.8rem system-ui,sans-serif;color:var(--mute)}li{margin:.4rem 0}"""
 
 
 def shell(title, body, base=""):
