@@ -5,11 +5,9 @@
   "gemini_model": "gemini-flash-latest",
   "feeds": [
     {"name": "Federal Reserve", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "weight": 4},
-    {"name": "BLS", "url": "https://www.bls.gov/feed/bls_latest.rss", "weight": 3},
     {"name": "CNBC", "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html", "weight": 1},
     {"name": "CNBC Top News", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "weight": 0},
     {"name": "MarketWatch", "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories", "weight": 1},
-    {"name": "Yahoo Finance", "url": "https://finance.yahoo.com/news/rssindex", "weight": 0},
     {"name": "NYT Business", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "weight": 1}
   ],
   "keywords": {
