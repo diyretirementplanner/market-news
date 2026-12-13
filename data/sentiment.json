@@ -1,0 +1,2512 @@
+{
+"2025-12-12": {
+"score": 56.5,
+"c": {
+"Market momentum": 30.4,
+"Price strength": 45.8,
+"Volatility": 82.5,
+"Junk bond demand": 70.6,
+"Safe haven demand": 53.0
+}
+},
+"2025-12-15": {
+"score": 52.5,
+"c": {
+"Market momentum": 28.0,
+"Price strength": 43.1,
+"Volatility": 74.4,
+"Junk bond demand": 70.6,
+"Safe haven demand": 46.6
+}
+},
+"2025-12-16": {
+"score": 51.3,
+"c": {
+"Market momentum": 25.2,
+"Price strength": 38.9,
+"Volatility": 75.2,
+"Junk bond demand": 62.7,
+"Safe haven demand": 54.4
+}
+},
+"2025-12-17": {
+"score": 43.0,
+"c": {
+"Market momentum": 17.1,
+"Price strength": 29.0,
+"Volatility": 56.0,
+"Junk bond demand": 61.9,
+"Safe haven demand": 50.8
+}
+},
+"2025-12-18": {
+"score": 48.6,
+"c": {
+"Market momentum": 21.2,
+"Price strength": 35.7,
+"Volatility": 68.8,
+"Junk bond demand": 65.7,
+"Safe haven demand": 51.4
+}
+},
+"2025-12-19": {
+"score": 65.3,
+"c": {
+"Market momentum": 28.2,
+"Price strength": 50.2,
+"Volatility": 90.7,
+"Junk bond demand": 71.4,
+"Safe haven demand": 85.9
+}
+},
+"2025-12-22": {
+"score": 71.4,
+"c": {
+"Market momentum": 32.5,
+"Price strength": 67.9,
+"Volatility": 94.6,
+"Junk bond demand": 75.8,
+"Safe haven demand": 86.1
+}
+},
+"2025-12-23": {
+"score": 77.9,
+"c": {
+"Market momentum": 35.5,
+"Price strength": 100.0,
+"Volatility": 94.6,
+"Junk bond demand": 81.0,
+"Safe haven demand": 78.6
+}
+},
+"2025-12-24": {
+"score": 77.7,
+"c": {
+"Market momentum": 39.3,
+"Price strength": 100.0,
+"Volatility": 96.4,
+"Junk bond demand": 80.2,
+"Safe haven demand": 72.8
+}
+},
+"2025-12-26": {
+"score": 70.6,
+"c": {
+"Market momentum": 37.3,
+"Price strength": 79.0,
+"Volatility": 95.0,
+"Junk bond demand": 77.4,
+"Safe haven demand": 64.5
+}
+},
+"2025-12-29": {
+"score": 62.3,
+"c": {
+"Market momentum": 32.9,
+"Price strength": 65.3,
+"Volatility": 91.1,
+"Junk bond demand": 75.8,
+"Safe haven demand": 46.4
+}
+},
+"2025-12-30": {
+"score": 61.9,
+"c": {
+"Market momentum": 31.3,
+"Price strength": 62.7,
+"Volatility": 89.1,
+"Junk bond demand": 80.2,
+"Safe haven demand": 46.4
+}
+},
+"2025-12-31": {
+"score": 53.9,
+"c": {
+"Market momentum": 24.0,
+"Price strength": 43.5,
+"Volatility": 82.1,
+"Junk bond demand": 83.3,
+"Safe haven demand": 36.5
+}
+},
+"2026-01-02": {
+"score": 55.7,
+"c": {
+"Market momentum": 24.6,
+"Price strength": 47.4,
+"Volatility": 87.1,
+"Junk bond demand": 80.8,
+"Safe haven demand": 38.7
+}
+},
+"2026-01-05": {
+"score": 59.5,
+"c": {
+"Market momentum": 30.6,
+"Price strength": 64.7,
+"Volatility": 81.2,
+"Junk bond demand": 83.3,
+"Safe haven demand": 37.9
+}
+},
+"2026-01-06": {
+"score": 69.1,
+"c": {
+"Market momentum": 34.9,
+"Price strength": 100.0,
+"Volatility": 82.7,
+"Junk bond demand": 85.5,
+"Safe haven demand": 42.3
+}
+},
+"2026-01-07": {
+"score": 59.1,
+"c": {
+"Market momentum": 31.5,
+"Price strength": 67.3,
+"Volatility": 75.4,
+"Junk bond demand": 85.5,
+"Safe haven demand": 35.7
+}
+},
+"2026-01-08": {
+"score": 60.2,
+"c": {
+"Market momentum": 31.0,
+"Price strength": 67.7,
+"Volatility": 73.8,
+"Junk bond demand": 87.3,
+"Safe haven demand": 41.1
+}
+},
+"2026-01-09": {
+"score": 71.2,
+"c": {
+"Market momentum": 36.1,
+"Price strength": 100.0,
+"Volatility": 85.7,
+"Junk bond demand": 88.5,
+"Safe haven demand": 45.6
+}
+},
+"2026-01-12": {
+"score": 69.4,
+"c": {
+"Market momentum": 37.1,
+"Price strength": 100.0,
+"Volatility": 77.2,
+"Junk bond demand": 88.5,
+"Safe haven demand": 44.0
+}
+},
+"2026-01-13": {
+"score": 61.8,
+"c": {
+"Market momentum": 34.3,
+"Price strength": 72.6,
+"Volatility": 63.5,
+"Junk bond demand": 87.7,
+"Safe haven demand": 50.8
+}
+},
+"2026-01-14": {
+"score": 53.1,
+"c": {
+"Market momentum": 28.8,
+"Price strength": 56.5,
+"Volatility": 51.8,
+"Junk bond demand": 86.7,
+"Safe haven demand": 41.9
+}
+},
+"2026-01-15": {
+"score": 61.1,
+"c": {
+"Market momentum": 30.8,
+"Price strength": 62.7,
+"Volatility": 65.5,
+"Junk bond demand": 90.9,
+"Safe haven demand": 55.6
+}
+},
+"2026-01-16": {
+"score": 65.5,
+"c": {
+"Market momentum": 29.0,
+"Price strength": 62.1,
+"Volatility": 63.9,
+"Junk bond demand": 96.8,
+"Safe haven demand": 75.8
+}
+},
+"2026-01-20": {
+"score": 39.3,
+"c": {
+"Market momentum": 15.5,
+"Price strength": 29.4,
+"Volatility": 13.9,
+"Junk bond demand": 88.9,
+"Safe haven demand": 48.8
+}
+},
+"2026-01-21": {
+"score": 48.0,
+"c": {
+"Market momentum": 19.4,
+"Price strength": 39.1,
+"Volatility": 47.6,
+"Junk bond demand": 91.9,
+"Safe haven demand": 42.1
+}
+},
+"2026-01-22": {
+"score": 55.8,
+"c": {
+"Market momentum": 24.0,
+"Price strength": 51.6,
+"Volatility": 66.3,
+"Junk bond demand": 97.6,
+"Safe haven demand": 39.7
+}
+},
+"2026-01-23": {
+"score": 51.6,
+"c": {
+"Market momentum": 23.6,
+"Price strength": 52.6,
+"Volatility": 57.7,
+"Junk bond demand": 92.9,
+"Safe haven demand": 31.0
+}
+},
+"2026-01-26": {
+"score": 55.1,
+"c": {
+"Market momentum": 28.2,
+"Price strength": 65.5,
+"Volatility": 55.8,
+"Junk bond demand": 91.5,
+"Safe haven demand": 34.3
+}
+},
+"2026-01-27": {
+"score": 64.0,
+"c": {
+"Market momentum": 32.1,
+"Price strength": 100.0,
+"Volatility": 53.4,
+"Junk bond demand": 89.9,
+"Safe haven demand": 44.6
+}
+},
+"2026-01-28": {
+"score": 61.6,
+"c": {
+"Market momentum": 31.2,
+"Price strength": 80.4,
+"Volatility": 52.2,
+"Junk bond demand": 88.9,
+"Safe haven demand": 55.4
+}
+},
+"2026-01-29": {
+"score": 56.3,
+"c": {
+"Market momentum": 28.8,
+"Price strength": 75.6,
+"Volatility": 42.9,
+"Junk bond demand": 83.7,
+"Safe haven demand": 50.4
+}
+},
+"2026-01-30": {
+"score": 50.4,
+"c": {
+"Market momentum": 23.6,
+"Price strength": 61.3,
+"Volatility": 32.1,
+"Junk bond demand": 81.3,
+"Safe haven demand": 53.6
+}
+},
+"2026-02-02": {
+"score": 59.4,
+"c": {
+"Market momentum": 28.0,
+"Price strength": 80.2,
+"Volatility": 47.2,
+"Junk bond demand": 79.8,
+"Safe haven demand": 61.7
+}
+},
+"2026-02-03": {
+"score": 41.5,
+"c": {
+"Market momentum": 19.0,
+"Price strength": 53.4,
+"Volatility": 23.2,
+"Junk bond demand": 73.8,
+"Safe haven demand": 37.9
+}
+},
+"2026-02-04": {
+"score": 34.1,
+"c": {
+"Market momentum": 16.3,
+"Price strength": 40.5,
+"Volatility": 17.5,
+"Junk bond demand": 72.6,
+"Safe haven demand": 23.6
+}
+},
+"2026-02-05": {
+"score": 23.7,
+"c": {
+"Market momentum": 11.5,
+"Price strength": 29.6,
+"Volatility": 6.2,
+"Junk bond demand": 57.1,
+"Safe haven demand": 14.3
+}
+},
+"2026-02-06": {
+"score": 40.4,
+"c": {
+"Market momentum": 20.0,
+"Price strength": 58.9,
+"Volatility": 23.4,
+"Junk bond demand": 70.8,
+"Safe haven demand": 28.8
+}
+},
+"2026-02-09": {
+"score": 45.5,
+"c": {
+"Market momentum": 24.0,
+"Price strength": 74.0,
+"Volatility": 26.0,
+"Junk bond demand": 75.8,
+"Safe haven demand": 27.6
+}
+},
+"2026-02-10": {
+"score": 39.1,
+"c": {
+"Market momentum": 20.2,
+"Price strength": 63.3,
+"Volatility": 23.0,
+"Junk bond demand": 72.4,
+"Safe haven demand": 16.7
+}
+},
+"2026-02-11": {
+"score": 40.8,
+"c": {
+"Market momentum": 19.2,
+"Price strength": 63.3,
+"Volatility": 24.2,
+"Junk bond demand": 75.8,
+"Safe haven demand": 21.6
+}
+},
+"2026-02-12": {
+"score": 26.0,
+"c": {
+"Market momentum": 12.5,
+"Price strength": 33.1,
+"Volatility": 8.7,
+"Junk bond demand": 62.5,
+"Safe haven demand": 13.3
+}
+},
+"2026-02-13": {
+"score": 25.4,
+"c": {
+"Market momentum": 12.7,
+"Price strength": 34.5,
+"Volatility": 10.3,
+"Junk bond demand": 58.5,
+"Safe haven demand": 11.1
+}
+},
+"2026-02-17": {
+"score": 26.4,
+"c": {
+"Market momentum": 13.7,
+"Price strength": 35.1,
+"Volatility": 12.5,
+"Junk bond demand": 60.3,
+"Safe haven demand": 10.5
+}
+},
+"2026-02-18": {
+"score": 32.7,
+"c": {
+"Market momentum": 16.1,
+"Price strength": 40.5,
+"Volatility": 13.5,
+"Junk bond demand": 72.2,
+"Safe haven demand": 21.2
+}
+},
+"2026-02-19": {
+"score": 29.6,
+"c": {
+"Market momentum": 14.3,
+"Price strength": 37.5,
+"Volatility": 12.9,
+"Junk bond demand": 69.0,
+"Safe haven demand": 14.3
+}
+},
+"2026-02-20": {
+"score": 34.7,
+"c": {
+"Market momentum": 16.9,
+"Price strength": 51.0,
+"Volatility": 18.5,
+"Junk bond demand": 72.2,
+"Safe haven demand": 14.9
+}
+},
+"2026-02-23": {
+"score": 25.1,
+"c": {
+"Market momentum": 11.5,
+"Price strength": 34.7,
+"Volatility": 10.7,
+"Junk bond demand": 57.7,
+"Safe haven demand": 10.9
+}
+},
+"2026-02-24": {
+"score": 28.8,
+"c": {
+"Market momentum": 16.1,
+"Price strength": 44.2,
+"Volatility": 16.1,
+"Junk bond demand": 55.0,
+"Safe haven demand": 12.7
+}
+},
+"2026-02-25": {
+"score": 37.6,
+"c": {
+"Market momentum": 19.4,
+"Price strength": 65.3,
+"Volatility": 29.6,
+"Junk bond demand": 59.7,
+"Safe haven demand": 13.9
+}
+},
+"2026-02-26": {
+"score": 31.2,
+"c": {
+"Market momentum": 17.3,
+"Price strength": 50.6,
+"Volatility": 24.0,
+"Junk bond demand": 53.6,
+"Safe haven demand": 10.7
+}
+},
+"2026-02-27": {
+"score": 24.6,
+"c": {
+"Market momentum": 14.1,
+"Price strength": 40.5,
+"Volatility": 15.9,
+"Junk bond demand": 42.9,
+"Safe haven demand": 9.7
+}
+},
+"2026-03-02": {
+"score": 25.7,
+"c": {
+"Market momentum": 14.1,
+"Price strength": 41.5,
+"Volatility": 11.1,
+"Junk bond demand": 49.6,
+"Safe haven demand": 12.1
+}
+},
+"2026-03-03": {
+"score": 20.3,
+"c": {
+"Market momentum": 10.9,
+"Price strength": 32.1,
+"Volatility": 5.0,
+"Junk bond demand": 45.6,
+"Safe haven demand": 8.1
+}
+},
+"2026-03-04": {
+"score": 26.8,
+"c": {
+"Market momentum": 12.3,
+"Price strength": 39.5,
+"Volatility": 13.3,
+"Junk bond demand": 54.8,
+"Safe haven demand": 14.3
+}
+},
+"2026-03-05": {
+"score": 23.3,
+"c": {
+"Market momentum": 11.7,
+"Price strength": 33.3,
+"Volatility": 5.4,
+"Junk bond demand": 51.2,
+"Safe haven demand": 14.7
+}
+},
+"2026-03-06": {
+"score": 18.2,
+"c": {
+"Market momentum": 10.1,
+"Price strength": 24.2,
+"Volatility": 2.0,
+"Junk bond demand": 37.5,
+"Safe haven demand": 17.1
+}
+},
+"2026-03-09": {
+"score": 16.5,
+"c": {
+"Market momentum": 11.1,
+"Price strength": 29.4,
+"Volatility": 4.0,
+"Junk bond demand": 26.0,
+"Safe haven demand": 11.9
+}
+},
+"2026-03-10": {
+"score": 20.4,
+"c": {
+"Market momentum": 10.9,
+"Price strength": 28.2,
+"Volatility": 5.6,
+"Junk bond demand": 46.6,
+"Safe haven demand": 10.7
+}
+},
+"2026-03-11": {
+"score": 21.3,
+"c": {
+"Market momentum": 10.5,
+"Price strength": 28.0,
+"Volatility": 8.7,
+"Junk bond demand": 43.8,
+"Safe haven demand": 15.3
+}
+},
+"2026-03-12": {
+"score": 14.5,
+"c": {
+"Market momentum": 9.3,
+"Price strength": 19.4,
+"Volatility": 3.6,
+"Junk bond demand": 29.2,
+"Safe haven demand": 10.9
+}
+},
+"2026-03-13": {
+"score": 11.9,
+"c": {
+"Market momentum": 8.5,
+"Price strength": 16.3,
+"Volatility": 4.0,
+"Junk bond demand": 12.7,
+"Safe haven demand": 17.9
+}
+},
+"2026-03-16": {
+"score": 17.0,
+"c": {
+"Market momentum": 9.9,
+"Price strength": 22.2,
+"Volatility": 14.7,
+"Junk bond demand": 13.7,
+"Safe haven demand": 24.4
+}
+},
+"2026-03-17": {
+"score": 18.5,
+"c": {
+"Market momentum": 10.3,
+"Price strength": 23.4,
+"Volatility": 18.8,
+"Junk bond demand": 18.3,
+"Safe haven demand": 21.8
+}
+},
+"2026-03-18": {
+"score": 14.2,
+"c": {
+"Market momentum": 8.3,
+"Price strength": 15.9,
+"Volatility": 9.9,
+"Junk bond demand": 22.8,
+"Safe haven demand": 14.1
+}
+},
+"2026-03-19": {
+"score": 13.3,
+"c": {
+"Market momentum": 7.9,
+"Price strength": 15.1,
+"Volatility": 15.3,
+"Junk bond demand": 13.9,
+"Safe haven demand": 14.3
+}
+},
+"2026-03-20": {
+"score": 10.4,
+"c": {
+"Market momentum": 5.8,
+"Price strength": 11.7,
+"Volatility": 7.5,
+"Junk bond demand": 16.5,
+"Safe haven demand": 10.3
+}
+},
+"2026-03-23": {
+"score": 15.4,
+"c": {
+"Market momentum": 7.7,
+"Price strength": 14.1,
+"Volatility": 9.9,
+"Junk bond demand": 26.2,
+"Safe haven demand": 19.0
+}
+},
+"2026-03-24": {
+"score": 14.2,
+"c": {
+"Market momentum": 7.3,
+"Price strength": 12.7,
+"Volatility": 8.9,
+"Junk bond demand": 26.4,
+"Safe haven demand": 15.9
+}
+},
+"2026-03-25": {
+"score": 16.3,
+"c": {
+"Market momentum": 8.3,
+"Price strength": 15.1,
+"Volatility": 15.5,
+"Junk bond demand": 30.4,
+"Safe haven demand": 12.1
+}
+},
+"2026-03-26": {
+"score": 11.5,
+"c": {
+"Market momentum": 5.0,
+"Price strength": 11.1,
+"Volatility": 9.1,
+"Junk bond demand": 21.0,
+"Safe haven demand": 11.3
+}
+},
+"2026-03-27": {
+"score": 6.8,
+"c": {
+"Market momentum": 3.2,
+"Price strength": 9.7,
+"Volatility": 3.6,
+"Junk bond demand": 8.5,
+"Safe haven demand": 8.9
+}
+},
+"2026-03-30": {
+"score": 6.2,
+"c": {
+"Market momentum": 3.0,
+"Price strength": 8.9,
+"Volatility": 4.6,
+"Junk bond demand": 7.9,
+"Safe haven demand": 6.5
+}
+},
+"2026-03-31": {
+"score": 13.6,
+"c": {
+"Market momentum": 6.9,
+"Price strength": 12.5,
+"Volatility": 19.8,
+"Junk bond demand": 13.3,
+"Safe haven demand": 15.5
+}
+},
+"2026-04-01": {
+"score": 19.3,
+"c": {
+"Market momentum": 8.9,
+"Price strength": 14.7,
+"Volatility": 25.0,
+"Junk bond demand": 32.5,
+"Safe haven demand": 15.3
+}
+},
+"2026-04-02": {
+"score": 20.6,
+"c": {
+"Market momentum": 9.3,
+"Price strength": 15.5,
+"Volatility": 30.0,
+"Junk bond demand": 31.3,
+"Safe haven demand": 16.9
+}
+},
+"2026-04-06": {
+"score": 26.5,
+"c": {
+"Market momentum": 10.7,
+"Price strength": 17.5,
+"Volatility": 29.2,
+"Junk bond demand": 47.4,
+"Safe haven demand": 27.8
+}
+},
+"2026-04-07": {
+"score": 22.4,
+"c": {
+"Market momentum": 11.1,
+"Price strength": 18.1,
+"Volatility": 20.8,
+"Junk bond demand": 39.3,
+"Safe haven demand": 22.6
+}
+},
+"2026-04-08": {
+"score": 42.6,
+"c": {
+"Market momentum": 15.1,
+"Price strength": 32.1,
+"Volatility": 59.5,
+"Junk bond demand": 59.7,
+"Safe haven demand": 46.8
+}
+},
+"2026-04-09": {
+"score": 49.5,
+"c": {
+"Market momentum": 16.1,
+"Price strength": 37.7,
+"Volatility": 79.0,
+"Junk bond demand": 64.1,
+"Safe haven demand": 50.6
+}
+},
+"2026-04-10": {
+"score": 51.8,
+"c": {
+"Market momentum": 15.5,
+"Price strength": 34.7,
+"Volatility": 80.6,
+"Junk bond demand": 59.5,
+"Safe haven demand": 68.5
+}
+},
+"2026-04-13": {
+"score": 57.4,
+"c": {
+"Market momentum": 19.4,
+"Price strength": 45.6,
+"Volatility": 82.7,
+"Junk bond demand": 56.9,
+"Safe haven demand": 82.5
+}
+},
+"2026-04-14": {
+"score": 70.7,
+"c": {
+"Market momentum": 25.4,
+"Price strength": 78.8,
+"Volatility": 88.5,
+"Junk bond demand": 75.8,
+"Safe haven demand": 84.9
+}
+},
+"2026-04-15": {
+"score": 77.0,
+"c": {
+"Market momentum": 31.5,
+"Price strength": 100.0,
+"Volatility": 89.7,
+"Junk bond demand": 73.2,
+"Safe haven demand": 90.7
+}
+},
+"2026-04-16": {
+"score": 78.4,
+"c": {
+"Market momentum": 34.1,
+"Price strength": 100.0,
+"Volatility": 91.5,
+"Junk bond demand": 71.8,
+"Safe haven demand": 94.8
+}
+},
+"2026-04-17": {
+"score": 82.7,
+"c": {
+"Market momentum": 47.0,
+"Price strength": 100.0,
+"Volatility": 93.1,
+"Junk bond demand": 76.8,
+"Safe haven demand": 96.8
+}
+},
+"2026-04-20": {
+"score": 74.1,
+"c": {
+"Market momentum": 44.4,
+"Price strength": 75.8,
+"Volatility": 84.3,
+"Junk bond demand": 69.0,
+"Safe haven demand": 97.0
+}
+},
+"2026-04-21": {
+"score": 67.7,
+"c": {
+"Market momentum": 35.7,
+"Price strength": 57.3,
+"Volatility": 78.0,
+"Junk bond demand": 73.0,
+"Safe haven demand": 94.6
+}
+},
+"2026-04-22": {
+"score": 80.9,
+"c": {
+"Market momentum": 47.6,
+"Price strength": 100.0,
+"Volatility": 84.3,
+"Junk bond demand": 75.6,
+"Safe haven demand": 96.8
+}
+},
+"2026-04-23": {
+"score": 71.3,
+"c": {
+"Market momentum": 42.5,
+"Price strength": 67.1,
+"Volatility": 79.4,
+"Junk bond demand": 71.2,
+"Safe haven demand": 96.2
+}
+},
+"2026-04-24": {
+"score": 81.3,
+"c": {
+"Market momentum": 50.8,
+"Price strength": 100.0,
+"Volatility": 86.5,
+"Junk bond demand": 71.2,
+"Safe haven demand": 98.0
+}
+},
+"2026-04-27": {
+"score": 83.4,
+"c": {
+"Market momentum": 51.8,
+"Price strength": 100.0,
+"Volatility": 90.9,
+"Junk bond demand": 75.6,
+"Safe haven demand": 98.6
+}
+},
+"2026-04-28": {
+"score": 74.4,
+"c": {
+"Market momentum": 45.8,
+"Price strength": 63.5,
+"Volatility": 91.3,
+"Junk bond demand": 72.6,
+"Safe haven demand": 98.8
+}
+},
+"2026-04-29": {
+"score": 73.5,
+"c": {
+"Market momentum": 45.6,
+"Price strength": 61.5,
+"Volatility": 84.3,
+"Junk bond demand": 78.0,
+"Safe haven demand": 98.0
+}
+},
+"2026-04-30": {
+"score": 85.2,
+"c": {
+"Market momentum": 56.5,
+"Price strength": 100.0,
+"Volatility": 95.2,
+"Junk bond demand": 76.6,
+"Safe haven demand": 97.8
+}
+},
+"2026-05-01": {
+"score": 87.4,
+"c": {
+"Market momentum": 60.9,
+"Price strength": 100.0,
+"Volatility": 94.4,
+"Junk bond demand": 83.7,
+"Safe haven demand": 98.0
+}
+},
+"2026-05-04": {
+"score": 77.4,
+"c": {
+"Market momentum": 54.4,
+"Price strength": 65.9,
+"Volatility": 86.1,
+"Junk bond demand": 83.3,
+"Safe haven demand": 97.2
+}
+},
+"2026-05-05": {
+"score": 87.5,
+"c": {
+"Market momentum": 63.7,
+"Price strength": 100.0,
+"Volatility": 91.9,
+"Junk bond demand": 83.7,
+"Safe haven demand": 98.0
+}
+},
+"2026-05-06": {
+"score": 91.3,
+"c": {
+"Market momentum": 82.7,
+"Price strength": 100.0,
+"Volatility": 91.7,
+"Junk bond demand": 85.9,
+"Safe haven demand": 96.4
+}
+},
+"2026-05-07": {
+"score": 82.7,
+"c": {
+"Market momentum": 76.2,
+"Price strength": 66.5,
+"Volatility": 93.1,
+"Junk bond demand": 81.7,
+"Safe haven demand": 95.8
+}
+},
+"2026-05-08": {
+"score": 90.7,
+"c": {
+"Market momentum": 86.1,
+"Price strength": 100.0,
+"Volatility": 92.3,
+"Junk bond demand": 78.8,
+"Safe haven demand": 96.2
+}
+},
+"2026-05-11": {
+"score": 89.7,
+"c": {
+"Market momentum": 87.5,
+"Price strength": 100.0,
+"Volatility": 83.9,
+"Junk bond demand": 81.7,
+"Safe haven demand": 95.6
+}
+},
+"2026-05-12": {
+"score": 83.1,
+"c": {
+"Market momentum": 84.5,
+"Price strength": 74.4,
+"Volatility": 86.1,
+"Junk bond demand": 76.6,
+"Safe haven demand": 93.7
+}
+},
+"2026-05-13": {
+"score": 89.1,
+"c": {
+"Market momentum": 89.5,
+"Price strength": 100.0,
+"Volatility": 86.5,
+"Junk bond demand": 76.6,
+"Safe haven demand": 92.7
+}
+},
+"2026-05-14": {
+"score": 92.2,
+"c": {
+"Market momentum": 92.7,
+"Price strength": 100.0,
+"Volatility": 90.5,
+"Junk bond demand": 84.7,
+"Safe haven demand": 93.3
+}
+},
+"2026-05-15": {
+"score": 74.4,
+"c": {
+"Market momentum": 82.3,
+"Price strength": 40.7,
+"Volatility": 79.0,
+"Junk bond demand": 80.0,
+"Safe haven demand": 90.1
+}
+},
+"2026-05-18": {
+"score": 73.9,
+"c": {
+"Market momentum": 80.6,
+"Price strength": 39.5,
+"Volatility": 84.1,
+"Junk bond demand": 74.4,
+"Safe haven demand": 91.1
+}
+},
+"2026-05-19": {
+"score": 68.0,
+"c": {
+"Market momentum": 69.2,
+"Price strength": 32.1,
+"Volatility": 79.0,
+"Junk bond demand": 68.1,
+"Safe haven demand": 91.5
+}
+},
+"2026-05-20": {
+"score": 76.7,
+"c": {
+"Market momentum": 82.9,
+"Price strength": 47.8,
+"Volatility": 84.3,
+"Junk bond demand": 80.0,
+"Safe haven demand": 88.3
+}
+},
+"2026-05-21": {
+"score": 79.7,
+"c": {
+"Market momentum": 84.3,
+"Price strength": 52.6,
+"Volatility": 89.5,
+"Junk bond demand": 82.7,
+"Safe haven demand": 89.3
+}
+},
+"2026-05-22": {
+"score": 83.4,
+"c": {
+"Market momentum": 87.9,
+"Price strength": 65.9,
+"Volatility": 88.5,
+"Junk bond demand": 86.7,
+"Safe haven demand": 88.1
+}
+},
+"2026-05-26": {
+"score": 90.1,
+"c": {
+"Market momentum": 90.7,
+"Price strength": 100.0,
+"Volatility": 83.7,
+"Junk bond demand": 88.9,
+"Safe haven demand": 87.3
+}
+},
+"2026-05-27": {
+"score": 91.5,
+"c": {
+"Market momentum": 89.7,
+"Price strength": 100.0,
+"Volatility": 89.7,
+"Junk bond demand": 89.9,
+"Safe haven demand": 88.1
+}
+},
+"2026-05-28": {
+"score": 92.3,
+"c": {
+"Market momentum": 92.7,
+"Price strength": 100.0,
+"Volatility": 92.7,
+"Junk bond demand": 88.7,
+"Safe haven demand": 87.3
+}
+},
+"2026-05-29": {
+"score": 92.4,
+"c": {
+"Market momentum": 93.7,
+"Price strength": 100.0,
+"Volatility": 94.6,
+"Junk bond demand": 88.7,
+"Safe haven demand": 84.9
+}
+},
+"2026-06-01": {
+"score": 91.4,
+"c": {
+"Market momentum": 95.6,
+"Price strength": 100.0,
+"Volatility": 87.1,
+"Junk bond demand": 88.7,
+"Safe haven demand": 85.7
+}
+},
+"2026-06-02": {
+"score": 92.0,
+"c": {
+"Market momentum": 95.6,
+"Price strength": 100.0,
+"Volatility": 88.7,
+"Junk bond demand": 89.9,
+"Safe haven demand": 85.7
+}
+},
+"2026-06-03": {
+"score": 77.7,
+"c": {
+"Market momentum": 88.9,
+"Price strength": 52.0,
+"Volatility": 83.7,
+"Junk bond demand": 84.5,
+"Safe haven demand": 79.6
+}
+},
+"2026-06-04": {
+"score": 81.4,
+"c": {
+"Market momentum": 90.9,
+"Price strength": 66.7,
+"Volatility": 89.1,
+"Junk bond demand": 85.5,
+"Safe haven demand": 75.0
+}
+},
+"2026-06-05": {
+"score": 49.2,
+"c": {
+"Market momentum": 60.5,
+"Price strength": 23.4,
+"Volatility": 24.8,
+"Junk bond demand": 82.9,
+"Safe haven demand": 54.6
+}
+},
+"2026-06-08": {
+"score": 53.4,
+"c": {
+"Market momentum": 62.7,
+"Price strength": 25.2,
+"Volatility": 44.6,
+"Junk bond demand": 84.3,
+"Safe haven demand": 50.4
+}
+},
+"2026-06-09": {
+"score": 46.7,
+"c": {
+"Market momentum": 59.9,
+"Price strength": 23.4,
+"Volatility": 33.1,
+"Junk bond demand": 80.6,
+"Safe haven demand": 36.3
+}
+},
+"2026-06-10": {
+"score": 33.9,
+"c": {
+"Market momentum": 40.3,
+"Price strength": 13.5,
+"Volatility": 16.7,
+"Junk bond demand": 77.4,
+"Safe haven demand": 21.4
+}
+},
+"2026-06-11": {
+"score": 44.6,
+"c": {
+"Market momentum": 60.1,
+"Price strength": 24.8,
+"Volatility": 34.9,
+"Junk bond demand": 80.6,
+"Safe haven demand": 22.6
+}
+},
+"2026-06-12": {
+"score": 51.2,
+"c": {
+"Market momentum": 64.1,
+"Price strength": 27.8,
+"Volatility": 51.8,
+"Junk bond demand": 89.9,
+"Safe haven demand": 22.4
+}
+},
+"2026-06-15": {
+"score": 69.3,
+"c": {
+"Market momentum": 84.7,
+"Price strength": 52.8,
+"Volatility": 70.2,
+"Junk bond demand": 96.0,
+"Safe haven demand": 42.9
+}
+},
+"2026-06-16": {
+"score": 60.6,
+"c": {
+"Market momentum": 76.2,
+"Price strength": 40.5,
+"Volatility": 65.7,
+"Junk bond demand": 89.7,
+"Safe haven demand": 30.8
+}
+},
+"2026-06-17": {
+"score": 49.9,
+"c": {
+"Market momentum": 60.7,
+"Price strength": 26.6,
+"Volatility": 38.3,
+"Junk bond demand": 98.0,
+"Safe haven demand": 25.8
+}
+},
+"2026-06-18": {
+"score": 60.3,
+"c": {
+"Market momentum": 72.2,
+"Price strength": 38.7,
+"Volatility": 63.7,
+"Junk bond demand": 95.8,
+"Safe haven demand": 31.3
+}
+},
+"2026-06-22": {
+"score": 55.4,
+"c": {
+"Market momentum": 66.1,
+"Price strength": 34.5,
+"Volatility": 50.4,
+"Junk bond demand": 96.4,
+"Safe haven demand": 29.4
+}
+},
+"2026-06-23": {
+"score": 41.0,
+"c": {
+"Market momentum": 48.6,
+"Price strength": 20.4,
+"Volatility": 29.0,
+"Junk bond demand": 89.1,
+"Safe haven demand": 18.1
+}
+},
+"2026-06-24": {
+"score": 39.1,
+"c": {
+"Market momentum": 47.4,
+"Price strength": 18.7,
+"Volatility": 35.3,
+"Junk bond demand": 81.3,
+"Safe haven demand": 12.7
+}
+},
+"2026-06-25": {
+"score": 38.1,
+"c": {
+"Market momentum": 46.8,
+"Price strength": 18.7,
+"Volatility": 32.9,
+"Junk bond demand": 79.0,
+"Safe haven demand": 13.3
+}
+},
+"2026-06-26": {
+"score": 36.5,
+"c": {
+"Market momentum": 45.6,
+"Price strength": 18.1,
+"Volatility": 38.3,
+"Junk bond demand": 69.4,
+"Safe haven demand": 11.1
+}
+},
+"2026-06-29": {
+"score": 44.9,
+"c": {
+"Market momentum": 59.7,
+"Price strength": 27.4,
+"Volatility": 46.8,
+"Junk bond demand": 75.4,
+"Safe haven demand": 15.3
+}
+},
+"2026-06-30": {
+"score": 54.1,
+"c": {
+"Market momentum": 67.3,
+"Price strength": 37.3,
+"Volatility": 62.7,
+"Junk bond demand": 82.9,
+"Safe haven demand": 20.2
+}
+},
+"2026-07-01": {
+"score": 52.4,
+"c": {
+"Market momentum": 64.3,
+"Price strength": 33.5,
+"Volatility": 59.9,
+"Junk bond demand": 84.1,
+"Safe haven demand": 20.4
+}
+},
+"2026-07-02": {
+"score": 53.7,
+"c": {
+"Market momentum": 63.5,
+"Price strength": 32.9,
+"Volatility": 65.7,
+"Junk bond demand": 82.7,
+"Safe haven demand": 23.8
+}
+},
+"2026-07-06": {
+"score": 60.4,
+"c": {
+"Market momentum": 71.4,
+"Price strength": 45.0,
+"Volatility": 71.2,
+"Junk bond demand": 87.1,
+"Safe haven demand": 27.4
+}
+},
+"2026-07-07": {
+"score": 63.0,
+"c": {
+"Market momentum": 65.5,
+"Price strength": 38.1,
+"Volatility": 64.1,
+"Junk bond demand": 93.3,
+"Safe haven demand": 54.2
+}
+},
+"2026-07-08": {
+"score": 56.5,
+"c": {
+"Market momentum": 61.7,
+"Price strength": 32.7,
+"Volatility": 53.0,
+"Junk bond demand": 89.1,
+"Safe haven demand": 46.0
+}
+},
+"2026-07-09": {
+"score": 67.3,
+"c": {
+"Market momentum": 70.6,
+"Price strength": 48.2,
+"Volatility": 66.9,
+"Junk bond demand": 89.1,
+"Safe haven demand": 61.7
+}
+},
+"2026-07-10": {
+"score": 76.5,
+"c": {
+"Market momentum": 75.4,
+"Price strength": 63.1,
+"Volatility": 74.4,
+"Junk bond demand": 90.5,
+"Safe haven demand": 79.2
+}
+},
+"2026-07-13": {
+"score": 62.4,
+"c": {
+"Market momentum": 64.1,
+"Price strength": 40.5,
+"Volatility": 47.8,
+"Junk bond demand": 90.5,
+"Safe haven demand": 69.0
+}
+},
+"2026-07-14": {
+"score": 64.3,
+"c": {
+"Market momentum": 68.1,
+"Price strength": 48.4,
+"Volatility": 56.2,
+"Junk bond demand": 86.1,
+"Safe haven demand": 62.7
+}
+},
+"2026-07-15": {
+"score": 66.6,
+"c": {
+"Market momentum": 72.4,
+"Price strength": 62.1,
+"Volatility": 66.9,
+"Junk bond demand": 88.1,
+"Safe haven demand": 43.5
+}
+},
+"2026-07-16": {
+"score": 60.3,
+"c": {
+"Market momentum": 64.5,
+"Price strength": 44.8,
+"Volatility": 52.6,
+"Junk bond demand": 88.1,
+"Safe haven demand": 51.6
+}
+},
+"2026-07-17": {
+"score": 47.8,
+"c": {
+"Market momentum": 51.2,
+"Price strength": 28.8,
+"Volatility": 30.2,
+"Junk bond demand": 83.3,
+"Safe haven demand": 45.4
+}
+},
+"2026-07-20": {
+"score": 46.8,
+"c": {
+"Market momentum": 48.4,
+"Price strength": 27.0,
+"Volatility": 31.5,
+"Junk bond demand": 90.5,
+"Safe haven demand": 36.7
+}
+},
+"2026-07-21": {
+"score": 58.0,
+"c": {
+"Market momentum": 58.5,
+"Price strength": 39.1,
+"Volatility": 49.4,
+"Junk bond demand": 90.5,
+"Safe haven demand": 52.6
+}
+},
+"2026-07-22": {
+"score": 62.0,
+"c": {
+"Market momentum": 55.8,
+"Price strength": 37.5,
+"Volatility": 53.6,
+"Junk bond demand": 91.9,
+"Safe haven demand": 71.2
+}
+},
+"2026-07-23": {
+"score": 48.0,
+"c": {
+"Market momentum": 40.1,
+"Price strength": 22.8,
+"Volatility": 30.4,
+"Junk bond demand": 76.4,
+"Safe haven demand": 70.2
+}
+},
+"2026-07-24": {
+"score": 47.6,
+"c": {
+"Market momentum": 39.9,
+"Price strength": 23.0,
+"Volatility": 31.7,
+"Junk bond demand": 73.6,
+"Safe haven demand": 70.0
+}
+},
+"2026-07-27": {
+"score": 46.6,
+"c": {
+"Market momentum": 39.9,
+"Price strength": 23.6,
+"Volatility": 31.2,
+"Junk bond demand": 69.4,
+"Safe haven demand": 69.0
+}
+},
+"2026-07-28": {
+"score": 44.8,
+"c": {
+"Market momentum": 42.3,
+"Price strength": 25.8,
+"Volatility": 35.7,
+"Junk bond demand": 63.7,
+"Safe haven demand": 56.3
+}
+},
+"2026-07-29": {
+"score": 27.7,
+"c": {
+"Market momentum": 26.4,
+"Price strength": 13.3,
+"Volatility": 16.9,
+"Junk bond demand": 55.6,
+"Safe haven demand": 26.2
+}
+},
+"2026-07-30": {
+"score": 45.6,
+"c": {
+"Market momentum": 42.9,
+"Price strength": 27.2,
+"Volatility": 49.2,
+"Junk bond demand": 63.7,
+"Safe haven demand": 45.2
+}
+},
+"2026-07-31": {
+"score": 54.4,
+"c": {
+"Market momentum": 50.6,
+"Price strength": 35.9,
+"Volatility": 63.9,
+"Junk bond demand": 60.3,
+"Safe haven demand": 61.5
+}
+},
+"2026-08-03": {
+"score": 70.9,
+"c": {
+"Market momentum": 68.1,
+"Price strength": 79.0,
+"Volatility": 65.5,
+"Junk bond demand": 75.6,
+"Safe haven demand": 66.5
+}
+},
+"2026-08-04": {
+"score": 80.1,
+"c": {
+"Market momentum": 87.9,
+"Price strength": 100.0,
+"Volatility": 55.0,
+"Junk bond demand": 82.7,
+"Safe haven demand": 75.0
+}
+},
+"2026-08-05": {
+"score": 76.5,
+"c": {
+"Market momentum": 85.7,
+"Price strength": 76.4,
+"Volatility": 65.5,
+"Junk bond demand": 80.0,
+"Safe haven demand": 75.0
+}
+},
+"2026-08-06": {
+"score": 76.3,
+"c": {
+"Market momentum": 81.3,
+"Price strength": 67.5,
+"Volatility": 73.2,
+"Junk bond demand": 87.5,
+"Safe haven demand": 72.2
+}
+},
+"2026-08-07": {
+"score": 84.1,
+"c": {
+"Market momentum": 87.7,
+"Price strength": 100.0,
+"Volatility": 74.6,
+"Junk bond demand": 88.1,
+"Safe haven demand": 70.0
+}
+},
+"2026-08-10": {
+"score": 80.0,
+"c": {
+"Market momentum": 86.7,
+"Price strength": 80.6,
+"Volatility": 68.5,
+"Junk bond demand": 88.1,
+"Safe haven demand": 76.0
+}
+},
+"2026-08-11": {
+"score": 74.7,
+"c": {
+"Market momentum": 80.6,
+"Price strength": 66.1,
+"Volatility": 70.4,
+"Junk bond demand": 84.5,
+"Safe haven demand": 72.0
+}
+},
+"2026-08-12": {
+"score": 79.9,
+"c": {
+"Market momentum": 82.9,
+"Price strength": 78.6,
+"Volatility": 79.6,
+"Junk bond demand": 87.1,
+"Safe haven demand": 71.4
+}
+},
+"2026-08-13": {
+"score": 86.0,
+"c": {
+"Market momentum": 88.5,
+"Price strength": 100.0,
+"Volatility": 78.2,
+"Junk bond demand": 87.1,
+"Safe haven demand": 76.4
+}
+},
+"2026-08-14": {
+"score": 84.5,
+"c": {
+"Market momentum": 86.9,
+"Price strength": 75.4,
+"Volatility": 82.5,
+"Junk bond demand": 93.3,
+"Safe haven demand": 84.3
+}
+},
+"2026-08-17": {
+"score": 74.1,
+"c": {
+"Market momentum": 77.8,
+"Price strength": 53.0,
+"Volatility": 69.8,
+"Junk bond demand": 87.9,
+"Safe haven demand": 81.9
+}
+},
+"2026-08-18": {
+"score": 62.3,
+"c": {
+"Market momentum": 68.1,
+"Price strength": 37.3,
+"Volatility": 59.5,
+"Junk bond demand": 78.4,
+"Safe haven demand": 68.1
+}
+},
+"2026-08-19": {
+"score": 65.6,
+"c": {
+"Market momentum": 69.6,
+"Price strength": 40.9,
+"Volatility": 71.8,
+"Junk bond demand": 81.2,
+"Safe haven demand": 64.5
+}
+},
+"2026-08-20": {
+"score": 56.8,
+"c": {
+"Market momentum": 56.9,
+"Price strength": 27.8,
+"Volatility": 54.2,
+"Junk bond demand": 78.2,
+"Safe haven demand": 66.9
+}
+},
+"2026-08-21": {
+"score": 64.6,
+"c": {
+"Market momentum": 60.9,
+"Price strength": 33.9,
+"Volatility": 65.3,
+"Junk bond demand": 87.9,
+"Safe haven demand": 75.2
+}
+},
+"2026-08-24": {
+"score": 60.6,
+"c": {
+"Market momentum": 56.3,
+"Price strength": 29.6,
+"Volatility": 53.4,
+"Junk bond demand": 90.1,
+"Safe haven demand": 73.6
+}
+},
+"2026-08-25": {
+"score": 63.0,
+"c": {
+"Market momentum": 60.3,
+"Price strength": 34.9,
+"Volatility": 59.1,
+"Junk bond demand": 87.7,
+"Safe haven demand": 72.8
+}
+},
+"2026-08-26": {
+"score": 66.0,
+"c": {
+"Market momentum": 58.9,
+"Price strength": 34.9,
+"Volatility": 62.5,
+"Junk bond demand": 93.3,
+"Safe haven demand": 80.6
+}
+},
+"2026-08-27": {
+"score": 72.0,
+"c": {
+"Market momentum": 66.7,
+"Price strength": 48.0,
+"Volatility": 72.6,
+"Junk bond demand": 98.0,
+"Safe haven demand": 74.6
+}
+},
+"2026-08-28": {
+"score": 68.3,
+"c": {
+"Market momentum": 62.1,
+"Price strength": 42.5,
+"Volatility": 72.6,
+"Junk bond demand": 99.8,
+"Safe haven demand": 64.5
+}
+},
+"2026-08-31": {
+"score": 60.8,
+"c": {
+"Market momentum": 55.8,
+"Price strength": 37.3,
+"Volatility": 64.1,
+"Junk bond demand": 97.8,
+"Safe haven demand": 49.0
+}
+},
+"2026-09-01": {
+"score": 47.7,
+"c": {
+"Market momentum": 46.4,
+"Price strength": 26.2,
+"Volatility": 42.1,
+"Junk bond demand": 95.8,
+"Safe haven demand": 28.0
+}
+},
+"2026-09-02": {
+"score": 54.5,
+"c": {
+"Market momentum": 51.8,
+"Price strength": 32.1,
+"Volatility": 58.1,
+"Junk bond demand": 94.8,
+"Safe haven demand": 35.5
+}
+},
+"2026-09-03": {
+"score": 65.3,
+"c": {
+"Market momentum": 62.9,
+"Price strength": 55.0,
+"Volatility": 70.6,
+"Junk bond demand": 95.8,
+"Safe haven demand": 42.3
+}
+},
+"2026-09-04": {
+"score": 58.7,
+"c": {
+"Market momentum": 56.9,
+"Price strength": 44.8,
+"Volatility": 66.1,
+"Junk bond demand": 90.3,
+"Safe haven demand": 35.5
+}
+},
+"2026-09-08": {
+"score": 49.3,
+"c": {
+"Market momentum": 48.4,
+"Price strength": 34.3,
+"Volatility": 46.6,
+"Junk bond demand": 92.1,
+"Safe haven demand": 25.2
+}
+},
+"2026-09-09": {
+"score": 43.5,
+"c": {
+"Market momentum": 41.3,
+"Price strength": 27.2,
+"Volatility": 37.5,
+"Junk bond demand": 84.3,
+"Safe haven demand": 27.0
+}
+},
+"2026-09-10": {
+"score": 38.8,
+"c": {
+"Market momentum": 32.7,
+"Price strength": 21.8,
+"Volatility": 22.8,
+"Junk bond demand": 85.9,
+"Safe haven demand": 30.6
+}
+},
+"2026-09-11": {
+"score": 50.4,
+"c": {
+"Market momentum": 41.7,
+"Price strength": 30.8,
+"Volatility": 45.0,
+"Junk bond demand": 95.8,
+"Safe haven demand": 38.9
+}
+},
+"2026-09-14": {
+"score": 40.7,
+"c": {
+"Market momentum": 33.3,
+"Price strength": 25.0,
+"Volatility": 30.0,
+"Junk bond demand": 83.9,
+"Safe haven demand": 31.3
+}
+},
+"2026-09-15": {
+"score": 36.4,
+"c": {
+"Market momentum": 28.6,
+"Price strength": 20.8,
+"Volatility": 28.8,
+"Junk bond demand": 72.4,
+"Safe haven demand": 31.3
+}
+},
+"2026-09-16": {
+"score": 37.7,
+"c": {
+"Market momentum": 24.8,
+"Price strength": 17.3,
+"Volatility": 24.2,
+"Junk bond demand": 85.7,
+"Safe haven demand": 36.7
+}
+},
+"2026-09-17": {
+"score": 49.1,
+"c": {
+"Market momentum": 33.3,
+"Price strength": 28.2,
+"Volatility": 50.4,
+"Junk bond demand": 85.7,
+"Safe haven demand": 47.8
+}
+},
+"2026-09-18": {
+"score": 55.8,
+"c": {
+"Market momentum": 33.7,
+"Price strength": 30.0,
+"Volatility": 60.9,
+"Junk bond demand": 89.9,
+"Safe haven demand": 64.3
+}
+},
+"2026-09-21": {
+"score": 66.9,
+"c": {
+"Market momentum": 51.2,
+"Price strength": 62.9,
+"Volatility": 59.9,
+"Junk bond demand": 94.4,
+"Safe haven demand": 66.3
+}
+},
+"2026-09-22": {
+"score": 68.8,
+"c": {
+"Market momentum": 50.0,
+"Price strength": 62.9,
+"Volatility": 69.4,
+"Junk bond demand": 89.7,
+"Safe haven demand": 72.2
+}
+},
+"2026-09-23": {
+"score": 57.7,
+"c": {
+"Market momentum": 38.5,
+"Price strength": 42.3,
+"Volatility": 53.2,
+"Junk bond demand": 77.0,
+"Safe haven demand": 77.6
+}
+},
+"2026-09-24": {
+"score": 53.5,
+"c": {
+"Market momentum": 35.5,
+"Price strength": 42.1,
+"Volatility": 46.0,
+"Junk bond demand": 64.5,
+"Safe haven demand": 79.2
+}
+},
+"2026-09-25": {
+"score": 53.7,
+"c": {
+"Market momentum": 41.9,
+"Price strength": 53.2,
+"Volatility": 58.3,
+"Junk bond demand": 37.7,
+"Safe haven demand": 77.6
+}
+},
+"2026-09-28": {
+"score": 41.8,
+"c": {
+"Market momentum": 30.6,
+"Price strength": 38.1,
+"Volatility": 39.9,
+"Junk bond demand": 26.8,
+"Safe haven demand": 73.4
+}
+},
+"2026-09-29": {
+"score": 39.8,
+"c": {
+"Market momentum": 28.2,
+"Price strength": 34.1,
+"Volatility": 39.7,
+"Junk bond demand": 22.4,
+"Safe haven demand": 74.8
+}
+},
+"2026-09-30": {
+"score": 38.0,
+"c": {
+"Market momentum": 25.2,
+"Price strength": 30.4,
+"Volatility": 35.7,
+"Junk bond demand": 20.0,
+"Safe haven demand": 78.6
+}
+},
+"2026-10-01": {
+"score": 35.1,
+"c": {
+"Market momentum": 25.6,
+"Price strength": 32.9,
+"Volatility": 35.3,
+"Junk bond demand": 9.3,
+"Safe haven demand": 72.2
+}
+},
+"2026-10-02": {
+"score": 44.4,
+"c": {
+"Market momentum": 31.5,
+"Price strength": 47.4,
+"Volatility": 48.8,
+"Junk bond demand": 21.0,
+"Safe haven demand": 73.2
+}
+},
+"2026-10-05": {
+"score": 50.7,
+"c": {
+"Market momentum": 36.9,
+"Price strength": 69.8,
+"Volatility": 45.2,
+"Junk bond demand": 20.0,
+"Safe haven demand": 81.7
+}
+},
+"2026-10-06": {
+"score": 61.3,
+"c": {
+"Market momentum": 45.0,
+"Price strength": 100.0,
+"Volatility": 50.4,
+"Junk bond demand": 25.6,
+"Safe haven demand": 85.3
+}
+},
+"2026-10-07": {
+"score": 54.3,
+"c": {
+"Market momentum": 39.9,
+"Price strength": 74.0,
+"Volatility": 49.0,
+"Junk bond demand": 22.4,
+"Safe haven demand": 86.3
+}
+},
+"2026-10-08": {
+"score": 45.3,
+"c": {
+"Market momentum": 32.9,
+"Price strength": 55.6,
+"Volatility": 41.9,
+"Junk bond demand": 17.7,
+"Safe haven demand": 78.4
+}
+},
+"2026-10-09": {
+"score": 53.5,
+"c": {
+"Market momentum": 38.5,
+"Price strength": 80.2,
+"Volatility": 50.0,
+"Junk bond demand": 20.6,
+"Safe haven demand": 78.0
+}
+},
+"2026-10-12": {
+"score": 51.7,
+"c": {
+"Market momentum": 35.7,
+"Price strength": 77.4,
+"Volatility": 44.6,
+"Junk bond demand": 20.8,
+"Safe haven demand": 79.8
+}
+},
+"2026-10-13": {
+"score": 50.3,
+"c": {
+"Market momentum": 35.1,
+"Price strength": 76.6,
+"Volatility": 43.1,
+"Junk bond demand": 17.1,
+"Safe haven demand": 79.8
+}
+},
+"2026-10-14": {
+"score": 34.3,
+"c": {
+"Market momentum": 24.4,
+"Price strength": 42.1,
+"Volatility": 23.8,
+"Junk bond demand": 8.9,
+"Safe haven demand": 72.2
+}
+},
+"2026-10-15": {
+"score": 35.0,
+"c": {
+"Market momentum": 26.2,
+"Price strength": 48.4,
+"Volatility": 28.4,
+"Junk bond demand": 10.3,
+"Safe haven demand": 61.9
+}
+},
+"2026-10-16": {
+"score": 20.6,
+"c": {
+"Market momentum": 20.0,
+"Price strength": 28.8,
+"Volatility": 9.1,
+"Junk bond demand": 7.3,
+"Safe haven demand": 37.7
+}
+},
+"2026-10-19": {
+"score": 23.1,
+"c": {
+"Market momentum": 22.2,
+"Price strength": 35.7,
+"Volatility": 14.1,
+"Junk bond demand": 7.5,
+"Safe haven demand": 35.9
+}
+},
+"2026-10-20": {
+"score": 25.9,
+"c": {
+"Market momentum": 23.0,
+"Price strength": 41.1,
+"Volatility": 21.8,
+"Junk bond demand": 6.9,
+"Safe haven demand": 36.9
+}
+},
+"2026-10-21": {
+"score": 31.4,
+"c": {
+"Market momentum": 26.2,
+"Price strength": 53.4,
+"Volatility": 29.0,
+"Junk bond demand": 9.1,
+"Safe haven demand": 39.3
+}
+},
+"2026-10-22": {
+"score": 16.4,
+"c": {
+"Market momentum": 19.0,
+"Price strength": 29.4,
+"Volatility": 12.7,
+"Junk bond demand": 6.9,
+"Safe haven demand": 13.9
+}
+},
+"2026-10-23": {
+"score": 14.0,
+"c": {
+"Market momentum": 16.3,
+"Price strength": 23.6,
+"Volatility": 12.5,
+"Junk bond demand": 7.1,
+"Safe haven demand": 10.7
+}
+},
+"2026-10-26": {
+"score": 18.8,
+"c": {
+"Market momentum": 19.8,
+"Price strength": 32.5,
+"Volatility": 17.9,
+"Junk bond demand": 8.1,
+"Safe haven demand": 15.7
+}
+},
+"2026-10-27": {
+"score": 25.2,
+"c": {
+"Market momentum": 23.0,
+"Price strength": 44.2,
+"Volatility": 24.2,
+"Junk bond demand": 16.5,
+"Safe haven demand": 18.1
+}
+},
+"2026-10-28": {
+"score": 29.4,
+"c": {
+"Market momentum": 24.2,
+"Price strength": 49.8,
+"Volatility": 31.3,
+"Junk bond demand": 20.0,
+"Safe haven demand": 21.6
+}
+},
+"2026-10-29": {
+"score": 24.5,
+"c": {
+"Market momentum": 22.6,
+"Price strength": 43.5,
+"Volatility": 28.2,
+"Junk bond demand": 9.9,
+"Safe haven demand": 18.5
+}
+},
+"2026-10-30": {
+"score": 11.5,
+"c": {
+"Market momentum": 14.9,
+"Price strength": 17.9,
+"Volatility": 13.1,
+"Junk bond demand": 6.2,
+"Safe haven demand": 5.6
+}
+},
+"2026-11-02": {
+"score": 9.5,
+"c": {
+"Market momentum": 13.7,
+"Price strength": 14.9,
+"Volatility": 8.5,
+"Junk bond demand": 6.3,
+"Safe haven demand": 4.2
+}
+},
+"2026-11-03": {
+"score": 11.0,
+"c": {
+"Market momentum": 14.5,
+"Price strength": 17.7,
+"Volatility": 10.1,
+"Junk bond demand": 7.5,
+"Safe haven demand": 5.2
+}
+},
+"2026-11-04": {
+"score": 21.7,
+"c": {
+"Market momentum": 19.6,
+"Price strength": 35.9,
+"Volatility": 38.5,
+"Junk bond demand": 8.3,
+"Safe haven demand": 6.2
+}
+},
+"2026-11-05": {
+"score": 5.7,
+"c": {
+"Market momentum": 9.7,
+"Price strength": 9.3,
+"Volatility": 1.0,
+"Junk bond demand": 5.8,
+"Safe haven demand": 2.6
+}
+},
+"2026-11-06": {
+"score": 6.5,
+"c": {
+"Market momentum": 10.3,
+"Price strength": 10.1,
+"Volatility": 2.6,
+"Junk bond demand": 7.1,
+"Safe haven demand": 2.4
+}
+},
+"2026-11-09": {
+"score": 12.0,
+"c": {
+"Market momentum": 14.3,
+"Price strength": 16.5,
+"Volatility": 16.1,
+"Junk bond demand": 8.3,
+"Safe haven demand": 5.0
+}
+},
+"2026-11-10": {
+"score": 12.6,
+"c": {
+"Market momentum": 13.5,
+"Price strength": 13.7,
+"Volatility": 20.2,
+"Junk bond demand": 9.7,
+"Safe haven demand": 6.0
+}
+},
+"2026-11-11": {
+"score": 19.9,
+"c": {
+"Market momentum": 16.5,
+"Price strength": 24.8,
+"Volatility": 36.9,
+"Junk bond demand": 9.9,
+"Safe haven demand": 11.5
+}
+},
+"2026-11-12": {
+"score": 19.4,
+"c": {
+"Market momentum": 16.3,
+"Price strength": 21.0,
+"Volatility": 25.6,
+"Junk bond demand": 16.1,
+"Safe haven demand": 18.1
+}
+},
+"2026-11-13": {
+"score": 18.4,
+"c": {
+"Market momentum": 14.9,
+"Price strength": 17.9,
+"Volatility": 22.0,
+"Junk bond demand": 13.9,
+"Safe haven demand": 23.2
+}
+},
+"2026-11-16": {
+"score": 9.5,
+"c": {
+"Market momentum": 12.1,
+"Price strength": 10.5,
+"Volatility": 8.3,
+"Junk bond demand": 8.5,
+"Safe haven demand": 8.3
+}
+},
+"2026-11-17": {
+"score": 6.8,
+"c": {
+"Market momentum": 8.5,
+"Price strength": 8.7,
+"Volatility": 3.6,
+"Junk bond demand": 6.7,
+"Safe haven demand": 6.7
+}
+},
+"2026-11-18": {
+"score": 6.8,
+"c": {
+"Market momentum": 8.3,
+"Price strength": 8.7,
+"Volatility": 5.4,
+"Junk bond demand": 6.2,
+"Safe haven demand": 5.4
+}
+},
+"2026-11-19": {
+"score": 4.7,
+"c": {
+"Market momentum": 4.0,
+"Price strength": 6.0,
+"Volatility": 2.0,
+"Junk bond demand": 5.4,
+"Safe haven demand": 6.2
+}
+},
+"2026-11-20": {
+"score": 2.0,
+"c": {
+"Market momentum": 1.8,
+"Price strength": 2.8,
+"Volatility": 0.8,
+"Junk bond demand": 3.2,
+"Safe haven demand": 1.2
+}
+},
+"2026-11-23": {
+"score": 5.7,
+"c": {
+"Market momentum": 6.2,
+"Price strength": 8.3,
+"Volatility": 4.8,
+"Junk bond demand": 4.8,
+"Safe haven demand": 4.6
+}
+},
+"2026-11-24": {
+"score": 5.1,
+"c": {
+"Market momentum": 5.2,
+"Price strength": 6.9,
+"Volatility": 5.6,
+"Junk bond demand": 4.2,
+"Safe haven demand": 3.8
+}
+},
+"2026-11-25": {
+"score": 4.1,
+"c": {
+"Market momentum": 5.0,
+"Price strength": 6.5,
+"Volatility": 3.4,
+"Junk bond demand": 3.2,
+"Safe haven demand": 2.6
+}
+},
+"2026-11-27": {
+"score": 8.7,
+"c": {
+"Market momentum": 9.1,
+"Price strength": 9.5,
+"Volatility": 13.7,
+"Junk bond demand": 4.6,
+"Safe haven demand": 6.7
+}
+},
+"2026-11-30": {
+"score": 12.7,
+"c": {
+"Market momentum": 11.5,
+"Price strength": 10.3,
+"Volatility": 22.6,
+"Junk bond demand": 6.0,
+"Safe haven demand": 12.9
+}
+},
+"2026-12-01": {
+"score": 21.6,
+"c": {
+"Market momentum": 14.3,
+"Price strength": 12.3,
+"Volatility": 47.2,
+"Junk bond demand": 6.9,
+"Safe haven demand": 27.2
+}
+},
+"2026-12-02": {
+"score": 23.4,
+"c": {
+"Market momentum": 14.3,
+"Price strength": 12.3,
+"Volatility": 59.3,
+"Junk bond demand": 7.5,
+"Safe haven demand": 23.4
+}
+},
+"2026-12-03": {
+"score": 22.1,
+"c": {
+"Market momentum": 14.7,
+"Price strength": 12.7,
+"Volatility": 57.3,
+"Junk bond demand": 7.7,
+"Safe haven demand": 18.3
+}
+},
+"2026-12-04": {
+"score": 18.7,
+"c": {
+"Market momentum": 9.5,
+"Price strength": 9.5,
+"Volatility": 25.6,
+"Junk bond demand": 6.3,
+"Safe haven demand": 42.7
+}
+},
+"2026-12-07": {
+"score": 12.7,
+"c": {
+"Market momentum": 6.5,
+"Price strength": 8.1,
+"Volatility": 17.7,
+"Junk bond demand": 5.6,
+"Safe haven demand": 25.4
+}
+},
+"2026-12-08": {
+"score": 13.2,
+"c": {
+"Market momentum": 7.7,
+"Price strength": 9.5,
+"Volatility": 27.2,
+"Junk bond demand": 6.3,
+"Safe haven demand": 15.1
+}
+},
+"2026-12-09": {
+"score": 14.0,
+"c": {
+"Market momentum": 7.9,
+"Price strength": 9.7,
+"Volatility": 36.9,
+"Junk bond demand": 5.4,
+"Safe haven demand": 9.9
+}
+},
+"2026-12-10": {
+"score": 5.0,
+"c": {
+"Market momentum": 3.2,
+"Price strength": 4.0,
+"Volatility": 10.7,
+"Junk bond demand": 3.6,
+"Safe haven demand": 3.4
+}
+},
+"2026-12-11": {
+"score": 5.3,
+"c": {
+"Market momentum": 3.6,
+"Price strength": 4.2,
+"Volatility": 11.3,
+"Junk bond demand": 3.8,
+"Safe haven demand": 3.4
+}
+}
+}
