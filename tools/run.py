@@ -8,7 +8,7 @@ Usage:
   python tools/run.py build            # regenerate docs/ from data/
 Standard library only. Optional: GEMINI_API_KEY (+ GEMINI_MODEL) for AI-written weekly summaries.
 """
-import csv, io, json, os, sys, html
+import csv, io, json, math, os, re, sys, html
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
@@ -159,12 +159,15 @@ def market_snapshot(friday):
 
 
 # ---------- weekly snapshot ----------
-def gemini(prompt):
+def gemini(prompt, as_json=False):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return ""
     model = os.environ.get("GEMINI_MODEL") or CFG["gemini_model"]
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    if as_json:
+        payload["generationConfig"] = {"responseMimeType": "application/json"}
+    body = json.dumps(payload).encode()
     try:
         raw = get(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                   headers={"Content-Type": "application/json", "x-goog-api-key": key}, data=body, timeout=60)
@@ -210,6 +213,17 @@ def load_days():
     return sorted((json.loads(p.read_text()) for p in d.glob("*.json")), key=lambda r: r["date"]) if d.exists() else []
 
 
+def parse_day(txt):
+    if not txt:
+        return "", None
+    try:
+        j = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M).strip())
+        t = int(j["tone"]) if j.get("tone") is not None else None
+        return str(j.get("summary", "")).strip(), (t if t is not None and 0 <= t <= 100 else None)
+    except Exception:
+        return txt.strip(), None
+
+
 def ensure_day(day, force=False):
     """Create or complete a day's snapshot. Safe to call repeatedly; only fills what's missing."""
     p = day_path(day)
@@ -224,8 +238,13 @@ def ensure_day(day, force=False):
     if weekday and not rec["markets"]:
         rec["markets"] = fetch_day_markets(day)
     if weekday and not rec["summary"] and rec["markets"] and rec["headlines"]:
-        rec["summary"] = gemini("Write one short paragraph (under 90 words) recapping this day in financial markets. " + RULES +
-                                f"\n\nMARKETS\n{nums(rec['markets'], 'previous close')}\n\nHEADLINES\n{heads(rec['headlines'])}")
+        rec["summary"], tone = parse_day(gemini(
+            "Respond with ONLY a JSON object with two keys. \"summary\": one short paragraph (under 90 words) recapping this day in "
+            "financial markets. \"tone\": an integer 0-100 rating the overall tone of the headlines (0 = extremely fearful or "
+            "pessimistic, 50 = neutral, 100 = extremely optimistic). " + RULES +
+            f"\n\nMARKETS\n{nums(rec['markets'], 'previous close')}\n\nHEADLINES\n{heads(rec['headlines'])}", as_json=True))
+        if tone is not None:
+            rec["news_tone"] = tone
     if json.dumps(rec, sort_keys=True) != before or (not p.exists() and (rec["headlines"] or rec["markets"])):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(rec, indent=1))
@@ -251,6 +270,133 @@ def snapshot(friday, force=False):
     out.write_text(json.dumps({"week_ending": friday.isoformat(), "markets": markets,
                                "summary": summary, "headlines": top}, indent=1))
     print(f"wrote {out}")
+
+
+# ---------- sentiment gauge (own index: 5 market indicators, percentile-scored vs trailing ~2 years) ----------
+SENT_PATH = DATA / "sentiment.json"
+SENT = {}
+ZONES = [(0, 25, "#b3321f"), (25, 45, "#e07b39"), (45, 55, "#9a9a92"), (55, 75, "#7bb661"), (75, 100, "#1a7f4b")]
+
+
+def label(s):
+    return ("Extreme fear" if s < 25 else "Fear" if s < 45 else "Neutral" if s <= 55 else "Greed" if s <= 75 else "Extreme greed")
+
+
+def load_sent():
+    return json.loads(SENT_PATH.read_text()) if SENT_PATH.exists() else {}
+
+
+def pct_rank(vals, i, win=504):
+    if vals[i] is None:
+        return None
+    w = [v for v in vals[max(0, i - win + 1): i + 1] if v is not None]
+    return 100 * sum(1 for v in w if v <= vals[i]) / len(w) if len(w) >= 120 else None
+
+
+def compute_sentiment(ser):
+    dates = [d for d, _ in ser["SP500"]]
+    sp = [v for _, v in ser["SP500"]]
+
+    def al(sid):
+        m, last, out = dict(ser[sid]), None, []
+        for d in dates:
+            last = m.get(d, last)
+            out.append(last)
+        return out
+
+    vix, hy, y = al("VIXCLS"), al("BAMLH0A0HYM2"), al("DGS10")
+    n = len(sp)
+    mom, strg, vol, junk, safe = ([None] * n for _ in range(5))
+    for i in range(n):
+        if i >= 124:
+            mom[i] = sp[i] / (sum(sp[i - 124: i + 1]) / 125) - 1          # price vs 125-day average
+        if i >= 251:
+            w = sp[i - 251: i + 1]
+            if max(w) > min(w):
+                strg[i] = (sp[i] - min(w)) / (max(w) - min(w))               # position in 52-week range
+        if i >= 49 and None not in vix[i - 49: i + 1]:
+            vol[i] = -(vix[i] / (sum(vix[i - 49: i + 1]) / 50) - 1)          # VIX vs 50-day avg (inverted)
+        if hy[i] is not None:
+            junk[i] = -hy[i]                                                  # high-yield spread (inverted)
+        if i >= 20 and y[i] is not None and y[i - 20] is not None:
+            safe[i] = (sp[i] / sp[i - 20] - 1) + 8 * (y[i] - y[i - 20]) / 100   # 20-day stock return minus est. bond return
+    comps = {"Market momentum": mom, "Price strength": strg, "Volatility": vol,
+             "Junk bond demand": junk, "Safe haven demand": safe}
+    out = {}
+    for i, d in enumerate(dates):
+        c = {k: round(r, 1) for k, v in comps.items() if (r := pct_rank(v, i)) is not None}
+        if len(c) >= 3:
+            out[d] = {"score": round(sum(c.values()) / len(c), 1), "c": c}
+    return out
+
+
+def update_sentiment(end, wanted=(), backfill=None):
+    ser = {}
+    for sid in ("SP500", "VIXCLS", "BAMLH0A0HYM2", "DGS10"):
+        try:
+            ser[sid] = fred(sid, (end - timedelta(days=1600)).isoformat(), end.isoformat())
+        except Exception as e:
+            print(f"sentiment data failed: {sid}: {e}", file=sys.stderr)
+            return
+    store, n = load_sent(), 0
+    for d, rec in compute_sentiment(ser).items():
+        if d in wanted or (backfill and d >= end - timedelta(days=backfill)):
+            if store.get(d.isoformat()) != rec:
+                store[d.isoformat()] = rec
+                n += 1
+    if n:
+        SENT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        SENT_PATH.write_text(json.dumps(dict(sorted(store.items())), indent=0))
+    print(f"sentiment: {n} entries added/updated")
+
+
+def pt(s, r):
+    a = math.pi * (1 - s / 100)
+    return 100 + r * math.cos(a), 100 - r * math.sin(a)
+
+
+def gauge_svg(score):
+    arcs = ""
+    for a, b, c in ZONES:
+        (x1, y1), (x2, y2) = pt(a, 80), pt(b, 80)
+        arcs += f'<path d="M{x1:.1f} {y1:.1f} A80 80 0 0 1 {x2:.1f} {y2:.1f}" stroke="{c}" stroke-width="14" fill="none"/>'
+    nx, ny = pt(score, 62)
+    return (f'<svg viewBox="0 0 200 122" width="260" role="img" aria-label="Sentiment {score:.0f} of 100, {label(score)}">{arcs}'
+            f'<line x1="100" y1="100" x2="{nx:.1f}" y2="{ny:.1f}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'
+            f'<circle cx="100" cy="100" r="5" fill="currentColor"/>'
+            f'<text x="100" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">{score:.0f}</text></svg>')
+
+
+def sentiment_block(day, rec=None):
+    s = SENT.get(day)
+    if not s:
+        return ""
+    rows = "".join(f"<tr><td>{esc(k)}</td><td>{v:.0f}</td><td>{label(v)}</td></tr>" for k, v in s["c"].items())
+    tone = ""
+    if rec and rec.get("news_tone") is not None:
+        tone = f'<p class="src">AI news tone (from headlines, experimental): <b>{rec["news_tone"]}/100</b> · {label(rec["news_tone"])}</p>'
+    return ('<h2>Market sentiment</h2><div class="card" style="text-align:center">' + gauge_svg(s["score"]) +
+            f'<div><b>{label(s["score"])}</b></div></div><div class="scroll"><table><tr><th>Indicator</th><th>Score</th><th>Reading</th></tr>{rows}</table></div>' +
+            tone + '<p class="src">Our own gauge (not CNN’s): each indicator is ranked against the past ~2 years, '
+            '0 = extreme fear, 100 = extreme greed, then averaged.</p>')
+
+
+def spark(n=90):
+    items = sorted(SENT.items())[-n:]
+    if len(items) < 3:
+        return ""
+    pts = " ".join(f"{i * 400 / (len(items) - 1):.1f},{60 - v['score'] * 0.6:.1f}" for i, (_, v) in enumerate(items))
+    return (f'<h2>Sentiment, last {len(items)} trading days</h2><div class="card"><svg viewBox="0 0 400 60" width="100%" preserveAspectRatio="none" role="img" aria-label="Sentiment trend">'
+            f'<line x1="0" y1="30" x2="400" y2="30" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4"/>'
+            f'<polyline points="{pts}" fill="none" stroke="var(--acc)" stroke-width="2"/></svg></div>')
+
+
+def sent_line(start, end):
+    v = [x["score"] for d, x in SENT.items() if start <= date.fromisoformat(d) <= end]
+    if not v:
+        return ""
+    a = sum(v) / len(v)
+    return f'<p class="src">Average market sentiment: <b>{a:.0f} ({label(a)})</b> · range {min(v):.0f}–{max(v):.0f} · {len(v)} trading days</p>'
 
 
 # ---------- site build ----------
@@ -326,9 +472,11 @@ def nice(d):
 
 
 def week_body(w, days=(), prefix=""):
+    fri = date.fromisoformat(w["week_ending"])
     b = f'<h1>Week ending {w["week_ending"]}</h1>'
     if w["summary"]:
         b += f'<div class="card">{paras(w["summary"])}<p class="src">AI-generated from the daily summaries and data below.</p></div>'
+    b += sent_line(fri - timedelta(days=6), fri)
     b += "<h2>Markets (week over week)</h2>" + market_table(w["markets"], "Week")
     b += "<h2>Top headlines</h2>" + headline_list(w["headlines"])
     if days:
@@ -342,6 +490,7 @@ def day_body(d):
     b = f'<h1>{nice(d["date"])}</h1>'
     if d["summary"]:
         b += f'<div class="card">{paras(d["summary"])}<p class="src">AI-generated from the headlines and data below.</p></div>'
+    b += sentiment_block(d["date"], d)
     if d["markets"]:
         b += "<h2>Markets (day over day)</h2>" + market_table(d["markets"], "Day")
     else:
@@ -349,9 +498,11 @@ def day_body(d):
     return b + "<h2>Headlines</h2>" + (headline_list(d["headlines"]) if d["headlines"] else "<p>None collected.</p>")
 
 
-def period_body(title, weeks, label, children_html=""):
+def period_body(title, weeks, label_, children_html="", rng=None):
     b = f"<h1>{esc(title)}</h1><p class=\"src\">{len(weeks)} weekly snapshots</p>"
-    b += f"<h2>Markets ({label})</h2>" + market_table(agg(weeks), label) + children_html
+    if rng:
+        b += sent_line(*rng)
+    b += f"<h2>Markets ({label_})</h2>" + market_table(agg(weeks), label_) + children_html
     b += "<h2>Most-covered headlines</h2>" + headline_list(top_items(weeks, 10))
     sums = [(w["week_ending"], w["summary"]) for w in weeks if w["summary"]]
     if sums:
@@ -369,6 +520,8 @@ def build():
     wd = DATA / "weeks"
     weeks = sorted((json.loads(p.read_text()) for p in wd.glob("*.json")), key=lambda w: w["week_ending"]) if wd.exists() else []
     days = load_days()
+    SENT.clear()
+    SENT.update(load_sent())
     t = CFG["site_title"]
     if not weeks and not days:
         write("index.html", shell(t, f"<h1>{esc(t)}</h1><p>No snapshots yet.</p>"))
@@ -380,7 +533,7 @@ def build():
         fri = date.fromisoformat(w["week_ending"])
         wdays = [d for d in days if fri - timedelta(days=6) <= date.fromisoformat(d["date"]) <= fri and d["summary"]]
         write(f"weeks/{w['week_ending']}.html", shell(f"Week ending {w['week_ending']}", week_body(w, wdays, "../"), "../"))
-    home = day_body(days[-1]) if days else week_body(weeks[-1])
+    home = (day_body(days[-1]) + spark()) if days else week_body(weeks[-1])
     if days and weeks:
         lw = weeks[-1]
         home += (f'<h2>Latest weekly recap</h2><div class="card"><a href="weeks/{lw["week_ending"]}.html"><b>Week ending {lw["week_ending"]}</b></a>'
@@ -401,12 +554,12 @@ def build():
         d = datetime.strptime(ym, "%Y-%m").strftime("%B %Y")
         rows = "".join(f'<tr><td><a href="../weeks/{w["week_ending"]}.html">{w["week_ending"]}</a></td>{pct_cell(w["markets"].get("sp500"))}</tr>' for w in ws)
         kids = f'<h2>Weeks</h2><div class="scroll"><table><tr><th>Week ending</th><th>S&amp;P 500</th></tr>{rows}</table></div>'
-        write(f"months/{ym}.html", shell(d, period_body(f"{d} summary", ws, "Month", kids), "../"))
+        write(f"months/{ym}.html", shell(d, period_body(f"{d} summary", ws, "Month", kids, (date.fromisoformat(ym + "-01"), (date.fromisoformat(ym + "-01") + timedelta(days=32)).replace(day=1) - timedelta(days=1))), "../"))
     for y, ws in years.items():
         rows = "".join(f'<tr><td><a href="../months/{ym}.html">{datetime.strptime(ym, "%Y-%m").strftime("%B")}</a></td>'
                        f'{pct_cell(agg(months[ym]).get("sp500"))}</tr>' for ym in sorted({w["week_ending"][:7] for w in ws}))
         kids = f'<h2>By month</h2><div class="scroll"><table><tr><th>Month</th><th>S&amp;P 500</th></tr>{rows}</table></div>'
-        write(f"years/{y}.html", shell(f"{y} summary", period_body(f"{y} summary", ws, "Year", kids), "../"))
+        write(f"years/{y}.html", shell(f"{y} summary", period_body(f"{y} summary", ws, "Year", kids, (date(int(y), 1, 1), date(int(y), 12, 31))), "../"))
     arch = "<h1>Archive</h1><h2>Years</h2><ul>" + "".join(f'<li><a href="years/{y}.html">{y}</a></li>' for y in sorted(years, reverse=True)) + "</ul>"
     arch += "<h2>Months</h2><ul>" + "".join(f'<li><a href="months/{m}.html">{datetime.strptime(m, "%Y-%m").strftime("%B %Y")}</a></li>' for m in sorted(months, reverse=True)) + "</ul>"
     arch += "<h2>Weeks</h2><ul>" + "".join(f'<li><a href="weeks/{w["week_ending"]}.html">Week ending {w["week_ending"]}</a></li>' for w in reversed(weeks)) + "</ul>"
@@ -428,6 +581,9 @@ if __name__ == "__main__":
         today = datetime.now(timezone.utc).date()
         for back in (3, 2, 1):
             ensure_day(today - timedelta(days=back))
+        yday = today - timedelta(days=1)
+        update_sentiment(yday, wanted={yday - timedelta(days=k) for k in range(3)},
+                         backfill=int(os.environ["BACKFILL_DAYS"]) if os.environ.get("BACKFILL_DAYS", "").isdigit() else None)
         if today.weekday() == 5 or os.environ.get("FORCE_WEEKLY"):
             snapshot(last_friday(today))
         build()
