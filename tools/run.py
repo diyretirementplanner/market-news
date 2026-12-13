@@ -104,8 +104,16 @@ def collect():
 
 # ---------- markets ----------
 def fred(series, start, end):
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}&coed={end}"
-    rows = list(csv.reader(io.StringIO(get(url).decode())))[1:]
+    key = os.environ.get("FRED_API_KEY")
+    if key:
+        url = ("https://api.stlouisfed.org/fred/series/observations?"
+               f"series_id={series}&api_key={key}&file_type=json"
+               f"&observation_start={start}&observation_end={end}")
+        obs = json.loads(get(url, timeout=15))["observations"]
+        rows = [[o["date"], o["value"]] for o in obs]
+    else:
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}&coed={end}"
+        rows = list(csv.reader(io.StringIO(get(url, timeout=15).decode())))[1:]
     out = []
     for r in rows:
         try:
