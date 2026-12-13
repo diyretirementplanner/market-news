@@ -1,7 +1,7 @@
 name: Update market archive
 on:
   schedule:
-    - cron: "0 14 * * *"   # daily 14:00 UTC; weekly snapshot is taken on Saturdays
+    - cron: "0 13 * * *"   # daily 14:00 UTC; weekly snapshot is taken on Saturdays
   workflow_dispatch:
     inputs:
       force_weekly:
