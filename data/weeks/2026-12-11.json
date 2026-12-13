@@ -1,0 +1,134 @@
+{
+ "week_ending": "2026-12-11",
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 7066.17,
+   "prev": 7297.07
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 48993.88,
+   "prev": 50760.79
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 23587.96,
+   "prev": 24186.78
+  },
+  "vix": {
+   "label": "VIX",
+   "kind": "price",
+   "close": 26.23,
+   "prev": 21.67
+  },
+  "us10y": {
+   "label": "10-year Treasury yield",
+   "kind": "yield",
+   "close": 4.93,
+   "prev": 5.01
+  },
+  "wti": {
+   "label": "WTI crude ($/bbl)",
+   "kind": "price",
+   "close": 84.21,
+   "prev": 85.15
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 47606.49,
+   "prev": 43023.47
+  }
+ },
+ "summary": "",
+ "headlines": [
+  {
+   "t": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+   "u": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+   "s": "Federal Reserve",
+   "d": "2026-12-11T16:00:00+00:00",
+   "k": 12
+  },
+  {
+   "t": "Stocks Sink on Inflation Fears and Sign of A.I. Slowdown",
+   "u": "https://www.nytimes.com/2026/12/10/business/us-stocks-drop-inflation.html",
+   "s": "NYT Business",
+   "d": "2026-12-10T22:11:47+00:00",
+   "k": 8
+  },
+  {
+   "t": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
+   "u": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "s": "CNBC",
+   "d": "2026-12-11T19:52:02+00:00",
+   "k": 7
+  },
+  {
+   "t": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+   "u": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+   "s": "Federal Reserve",
+   "d": "2026-12-10T16:45:00+00:00",
+   "k": 6
+  },
+  {
+   "t": "Inflation Eased in November, but Price Increases Remain Widespread",
+   "u": "https://www.nytimes.com/2026/12/10/business/economy/cpi-inflation-report-november.html",
+   "s": "NYT Business",
+   "d": "2026-12-10T17:36:52+00:00",
+   "k": 5
+  },
+  {
+   "t": "Divided Fed Finalizes Looser Capital Rules for Banks",
+   "u": "https://www.nytimes.com/2026/12/10/business/banking-capital-rules-federal-reserve.html",
+   "s": "NYT Business",
+   "d": "2026-12-10T17:44:48+00:00",
+   "k": 5
+  },
+  {
+   "t": "Lawyers for Lisa Cook, Fed Governor Targeted by Trump, Raise Fears of an \u2018Ambush\u2019",
+   "u": "https://www.nytimes.com/2026/12/11/business/justice-department-lisa-cook-hearing.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T18:14:15+00:00",
+   "k": 5
+  },
+  {
+   "t": "Despite Trump\u2019s Best Efforts, the Fed Pushes Ahead With Higher Rates",
+   "u": "https://www.nytimes.com/2026/12/10/business/fed-higher-rates-warsh-trump.html",
+   "s": "NYT Business",
+   "d": "2026-12-10T17:27:48+00:00",
+   "k": 4
+  },
+  {
+   "t": "Democrats Question KPMG for Details on How Trump Uses Venezuelan Oil Money",
+   "u": "https://www.nytimes.com/2026/12/11/business/democrats-kpmg-venezuelan-oil-money.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T14:32:03+00:00",
+   "k": 4
+  },
+  {
+   "t": "Democrats Eye Ways to Repeal Trump\u2019s Tariffs and Restrict Trade War",
+   "u": "https://www.nytimes.com/2026/12/11/business/trump-tariffs-democrats.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T18:29:48+00:00",
+   "k": 3
+  },
+  {
+   "t": "Oil Prices Drop to Lowest Level in Months",
+   "u": "https://www.nytimes.com/2026/12/11/business/oil-stocks-iran-israel.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T21:17:50+00:00",
+   "k": 3
+  },
+  {
+   "t": "Nvidia\u2019s Stock Erases Gains Since Jensen Huang\u2019s Return",
+   "u": "https://www.nytimes.com/2026/12/10/business/nvidia-stock-jensen-huang.html",
+   "s": "NYT Business",
+   "d": "2026-12-10T22:39:27+00:00",
+   "k": 2
+  }
+ ]
+}
