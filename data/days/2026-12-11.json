@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-11",
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 7066.17,
+   "prev": 7046.57
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 48993.88,
+   "prev": 49148.59
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 23587.96,
+   "prev": 23334.34
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 47606.49,
+   "prev": 46934.52
+  }
+ },
+ "summary": "The S&P 500 rose to 7066.17, the Nasdaq Composite climbed to 23587.96, and Bitcoin increased to $47606.49, while the Dow Jones fell to 48993.88. Meanwhile, oil prices dropped to their lowest level in months. The Fed's Goolsbee worried that inflation is getting worse, and Waller pressed the case for more hikes. Additionally, the Federal Reserve Board issued enforcement actions with former employees of BancFirst, Bank of Hawaii, and Frost Bank.",
+ "headlines": [
+  {
+   "t": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+   "u": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+   "s": "Federal Reserve",
+   "d": "2026-12-11T16:00:00+00:00",
+   "k": 12
+  },
+  {
+   "t": "Fed's Goolsbee worries that inflation is 'getting worse'; Waller presses case for more hikes",
+   "u": "https://www.cnbc.com/2026/12/11/chicago-fed-president-goolsbee-worries-that-inflation-is-getting-worse.html",
+   "s": "CNBC",
+   "d": "2026-12-11T19:52:02+00:00",
+   "k": 7
+  },
+  {
+   "t": "Lawyers for Lisa Cook, Fed Governor Targeted by Trump, Raise Fears of an \u2018Ambush\u2019",
+   "u": "https://www.nytimes.com/2026/12/11/business/justice-department-lisa-cook-hearing.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T18:14:15+00:00",
+   "k": 5
+  },
+  {
+   "t": "Democrats Question KPMG for Details on How Trump Uses Venezuelan Oil Money",
+   "u": "https://www.nytimes.com/2026/12/11/business/democrats-kpmg-venezuelan-oil-money.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T14:32:03+00:00",
+   "k": 4
+  },
+  {
+   "t": "Democrats Eye Ways to Repeal Trump\u2019s Tariffs and Restrict Trade War",
+   "u": "https://www.nytimes.com/2026/12/11/business/trump-tariffs-democrats.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T18:29:48+00:00",
+   "k": 3
+  },
+  {
+   "t": "Oil Prices Drop to Lowest Level in Months",
+   "u": "https://www.nytimes.com/2026/12/11/business/oil-stocks-iran-israel.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T21:17:50+00:00",
+   "k": 3
+  },
+  {
+   "t": "Chinese AI models lose ground as U.S. rivals dominate on performance, overcome cost gap",
+   "u": "https://www.cnbc.com/2026/12/10/china-us-ai-race-costs.html",
+   "s": "CNBC",
+   "d": "2026-12-11T01:35:49+00:00",
+   "k": 2
+  },
+  {
+   "t": "India and Britain Are in a Standoff Over Scotch. Here\u2019s a Taste.",
+   "u": "https://www.nytimes.com/2026/12/11/world/asia/india-britain-tariffs-scotch-whisky.html",
+   "s": "NYT Business",
+   "d": "2026-12-11T10:04:24+00:00",
+   "k": 2
+  }
+ ]
+}
