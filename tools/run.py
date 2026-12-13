@@ -439,11 +439,17 @@ function draw(){
       s+='<text x="'+(W-R+6)+'" y="'+(yr(v)+4)+'" font-size="11" fill="var(--mute)">'+v.toFixed(dec)+'</text>';}
     s+='<text x="'+(W-4)+'" y="'+(T-2)+'" font-size="9" fill="var(--mute)" text-anchor="end">rebased to 100</text>';}
   if(!sent&&!hasM) s+='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="var(--mute)" font-size="13">Select a series above</text>';
-  let last=-99;
+  const cand=[];
   dates.forEach((dt,i)=>{const m=dt.slice(0,7); if(i===0||m!==dates[i-1].slice(0,7)){
     const mo=+m.slice(5)-1, lbl=M[mo]+((mo===0||i===0)?" '"+m.slice(2,4):'');
     s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--line)" stroke-dasharray="2 3"/>';
-    if(x(i)-last>34){s+='<text x="'+x(i)+'" y="'+(H-10)+'" font-size="11" fill="var(--mute)" text-anchor="'+(i===0?'start':'middle')+'">'+lbl+'</text>';last=x(i);}}});
+    const w=lbl.length*6.4, a=i===0?'start':'middle', l=a==='start'?x(i):x(i)-w/2;
+    cand.push({x:x(i),lbl,a,l,r:l+w,jan:mo===0});}});
+  const keep=[];   // drop labels that would overlap; a January label (with the year) wins over a neighbour
+  cand.forEach(c=>{const p=keep[keep.length-1];
+    if(!p||c.l>p.r+6) keep.push(c);
+    else if(c.jan&&!p.jan){keep.pop(); const q=keep[keep.length-1]; if(!q||c.l>q.r+6) keep.push(c); else keep.push(p);}});
+  keep.forEach(c=>{s+='<text x="'+c.x+'" y="'+(H-10)+'" font-size="11" fill="var(--mute)" text-anchor="'+c.a+'">'+c.lbl+'</text>';});
   const path=(arr,f)=>{let d='',pen=false;arr.forEach((v,i)=>{if(v==null){pen=false;return;}d+=(pen?'L':'M')+x(i).toFixed(1)+','+f(v).toFixed(1);pen=true;});return d;};
   sel.forEach(id=>{s+='<path d="'+path(ser[id],yr)+'" fill="none" stroke="'+P.colors[id]+'" stroke-width="1.6" stroke-linejoin="round"/>';});
   if(sent){s+='<path d="'+path(P.s.slice(o),ys)+'" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linejoin="round"/>';}
