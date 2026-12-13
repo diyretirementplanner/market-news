@@ -2,8 +2,9 @@
 """Market archive: daily headline collection, weekly snapshots, static site build.
 
 Usage:
-  python tools/run.py daily            # collect headlines; on Saturdays also snapshot the week; then build
-  python tools/run.py snapshot 2026-12-11   # (re)build the snapshot for the week ending that Friday
+  python tools/run.py daily            # collect headlines; snapshot yesterday (+ retry last 2 days); on Saturdays also the week; build
+  python tools/run.py day 2026-12-11        # (re)build one day's snapshot
+  python tools/run.py snapshot 2026-12-11   # (re)build the weekly snapshot for the week ending that Friday
   python tools/run.py build            # regenerate docs/ from data/
 Standard library only. Optional: GEMINI_API_KEY (+ GEMINI_MODEL) for AI-written weekly summaries.
 """
@@ -109,8 +110,7 @@ def fred(series, start, end):
         url = ("https://api.stlouisfed.org/fred/series/observations?"
                f"series_id={series}&api_key={key}&file_type=json"
                f"&observation_start={start}&observation_end={end}")
-        obs = json.loads(get(url, timeout=15))["observations"]
-        rows = [[o["date"], o["value"]] for o in obs]
+        rows = [[o["date"], o["value"]] for o in json.loads(get(url, timeout=15))["observations"]]
     else:
         url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}&coed={end}"
         rows = list(csv.reader(io.StringIO(get(url, timeout=15).decode())))[1:]
@@ -123,8 +123,25 @@ def fred(series, start, end):
     return out
 
 
+def fetch_day_markets(day):
+    """Markets that have an observation exactly on `day` (so weekends/holidays come back empty)."""
+    res, fails = {}, 0
+    for m in CFG["markets"]:
+        try:
+            vals = fred(m["fred"], (day - timedelta(days=10)).isoformat(), day.isoformat())
+            fails = 0
+            if len(vals) >= 2 and vals[-1][0] == day:
+                res[m["id"]] = {"label": m["label"], "kind": m["kind"], "close": vals[-1][1], "prev": vals[-2][1]}
+        except Exception as e:
+            print(f"market failed: {m['id']}: {e}", file=sys.stderr)
+            fails += 1
+            if fails >= 2:
+                break
+    return res
+
+
 def market_snapshot(friday):
-    res = {}
+    res, fails = {}, 0
     for m in CFG["markets"]:
         try:
             vals = fred(m["fred"], (friday - timedelta(days=21)).isoformat(), friday.isoformat())
@@ -132,22 +149,21 @@ def market_snapshot(friday):
             prev = [v for d, v in vals if d <= friday - timedelta(days=7)]
             if close and prev:
                 res[m["id"]] = {"label": m["label"], "kind": m["kind"], "close": close[-1], "prev": prev[-1]}
+            fails = 0
         except Exception as e:
             print(f"market failed: {m['id']}: {e}", file=sys.stderr)
+            fails += 1
+            if fails >= 2:
+                break
     return res
 
 
 # ---------- weekly snapshot ----------
-def ai_summary(items, markets):
+def gemini(prompt):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return ""
     model = os.environ.get("GEMINI_MODEL") or CFG["gemini_model"]
-    nums = "\n".join(f"{m['label']}: {m['close']:.2f} (prior week {m['prev']:.2f})" for m in markets.values())
-    heads = "\n".join(f"- {i['t']} ({i['s']})" for i in items)
-    prompt = ("Write a neutral two-paragraph recap (under 150 words) of this past week in financial markets. "
-              "Use ONLY the numbers and headlines below. Do not invent facts, figures or causes.\n\n"
-              f"MARKETS\n{nums}\n\nHEADLINES\n{heads}")
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
     try:
         raw = get(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -158,27 +174,82 @@ def ai_summary(items, markets):
         return ""
 
 
-def snapshot(friday, force=False):
-    out = DATA / "weeks" / f"{friday.isoformat()}.json"
-    if out.exists() and not force:
-        print("snapshot exists, skipping")
-        return
-    start = datetime.combine(friday - timedelta(days=6), datetime.min.time(), timezone.utc)
-    end = start + timedelta(days=7)
-    pool = [i for m in {start.strftime("%Y-%m"), end.strftime("%Y-%m")} for i in read_pool(m)]
-    pool = [i for i in pool if start <= datetime.fromisoformat(i["d"]) < end]
-    pool.sort(key=lambda i: (-i["k"], i["d"]))
+RULES = "Use ONLY the numbers and text below. Do not invent facts, figures or causes. Neutral tone, plain prose, no headings or bullets."
+
+
+def nums(markets, prev_label):
+    return "\n".join(f"{m['label']}: {m['close']:.2f} ({prev_label} {m['prev']:.2f})" for m in markets.values())
+
+
+def heads(items):
+    return "\n".join(f"- {i['t']} ({i['s']})" for i in items)
+
+
+def pick(pool, n):
+    pool = sorted(pool, key=lambda i: (-i["k"], i["d"]))
     top, seen = [], set()
     for i in pool:
         key = i["t"].lower()[:60]
         if key not in seen:
             seen.add(key)
             top.append(i)
-    top = top[: CFG["top_n"]]
+    return top[:n]
+
+
+def pool_between(start, end):
+    pool = [i for m in {start.strftime("%Y-%m"), end.strftime("%Y-%m")} for i in read_pool(m)]
+    return [i for i in pool if start <= datetime.fromisoformat(i["d"]) < end]
+
+
+def day_path(day):
+    return DATA / "days" / f"{day.isoformat()}.json"
+
+
+def load_days():
+    d = DATA / "days"
+    return sorted((json.loads(p.read_text()) for p in d.glob("*.json")), key=lambda r: r["date"]) if d.exists() else []
+
+
+def ensure_day(day, force=False):
+    """Create or complete a day's snapshot. Safe to call repeatedly; only fills what's missing."""
+    p = day_path(day)
+    if p.exists() and not force:
+        rec = json.loads(p.read_text())
+    else:
+        start = datetime.combine(day, datetime.min.time(), timezone.utc)
+        rec = {"date": day.isoformat(), "markets": {}, "summary": "",
+               "headlines": pick(pool_between(start, start + timedelta(days=1)), CFG.get("day_top_n", 8))}
+    before = json.dumps(rec, sort_keys=True)
+    weekday = day.weekday() < 5
+    if weekday and not rec["markets"]:
+        rec["markets"] = fetch_day_markets(day)
+    if weekday and not rec["summary"] and rec["markets"] and rec["headlines"]:
+        rec["summary"] = gemini("Write one short paragraph (under 90 words) recapping this day in financial markets. " + RULES +
+                                f"\n\nMARKETS\n{nums(rec['markets'], 'previous close')}\n\nHEADLINES\n{heads(rec['headlines'])}")
+    if json.dumps(rec, sort_keys=True) != before or (not p.exists() and (rec["headlines"] or rec["markets"])):
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(rec, indent=1))
+        print(f"wrote {p}")
+
+
+def snapshot(friday, force=False):
+    out = DATA / "weeks" / f"{friday.isoformat()}.json"
+    if out.exists() and not force:
+        print("snapshot exists, skipping")
+        return
+    start = datetime.combine(friday - timedelta(days=6), datetime.min.time(), timezone.utc)
+    top = pick(pool_between(start, start + timedelta(days=7)), CFG["top_n"])
     markets = market_snapshot(friday)
+    dsum = [(r["date"], r["summary"]) for r in load_days()
+            if friday - timedelta(days=6) <= date.fromisoformat(r["date"]) <= friday and r["summary"]]
+    summary = ""
+    if markets or top:
+        src = ("DAILY SUMMARIES\n" + "\n".join(f"{d}: {t}" for d, t in dsum)) if dsum else f"HEADLINES\n{heads(top)}"
+        summary = gemini("Write a neutral two-paragraph recap (under 150 words) of this past week in financial markets. " + RULES +
+                         f"\n\nWEEKLY MARKET MOVES\n{nums(markets, 'prior week')}\n\n{src}")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"week_ending": friday.isoformat(), "markets": markets,
-                               "summary": ai_summary(top, markets), "headlines": top}, indent=1))
+                               "summary": summary, "headlines": top}, indent=1))
     print(f"wrote {out}")
 
 
@@ -250,12 +321,32 @@ def paras(text):
     return "".join(f"<p>{esc(p)}</p>" for p in text.split("\n\n") if p.strip())
 
 
-def week_body(w):
+def nice(d):
+    return datetime.strptime(d, "%Y-%m-%d").strftime("%A, %B %d, %Y").replace(" 0", " ")
+
+
+def week_body(w, days=(), prefix=""):
     b = f'<h1>Week ending {w["week_ending"]}</h1>'
     if w["summary"]:
-        b += f'<div class="card">{paras(w["summary"])}<p class="src">AI-generated from the headlines and data below.</p></div>'
+        b += f'<div class="card">{paras(w["summary"])}<p class="src">AI-generated from the daily summaries and data below.</p></div>'
     b += "<h2>Markets (week over week)</h2>" + market_table(w["markets"], "Week")
-    return b + "<h2>Top headlines</h2>" + headline_list(w["headlines"])
+    b += "<h2>Top headlines</h2>" + headline_list(w["headlines"])
+    if days:
+        b += "<h2>Day by day</h2>" + "".join(
+            f'<div class="card"><a href="{prefix}days/{d["date"]}.html"><b>{nice(d["date"])}</b></a>{paras(d["summary"])}</div><br>'
+            for d in days)
+    return b
+
+
+def day_body(d):
+    b = f'<h1>{nice(d["date"])}</h1>'
+    if d["summary"]:
+        b += f'<div class="card">{paras(d["summary"])}<p class="src">AI-generated from the headlines and data below.</p></div>'
+    if d["markets"]:
+        b += "<h2>Markets (day over day)</h2>" + market_table(d["markets"], "Day")
+    else:
+        b += '<p class="src">No market data for this day (weekend, holiday, or not yet published).</p>'
+    return b + "<h2>Headlines</h2>" + (headline_list(d["headlines"]) if d["headlines"] else "<p>None collected.</p>")
 
 
 def period_body(title, weeks, label, children_html=""):
@@ -275,43 +366,59 @@ def write(path, text):
 
 
 def build():
-    weeks = sorted((json.loads(p.read_text()) for p in (DATA / "weeks").glob("*.json")), key=lambda w: w["week_ending"]) \
-        if (DATA / "weeks").exists() else []
+    wd = DATA / "weeks"
+    weeks = sorted((json.loads(p.read_text()) for p in wd.glob("*.json")), key=lambda w: w["week_ending"]) if wd.exists() else []
+    days = load_days()
     t = CFG["site_title"]
-    if not weeks:
-        write("index.html", shell(t, f"<h1>{esc(t)}</h1><p>No weekly snapshots yet.</p>"))
+    if not weeks and not days:
+        write("index.html", shell(t, f"<h1>{esc(t)}</h1><p>No snapshots yet.</p>"))
         write("archive.html", shell(t, "<h1>Archive</h1><p>Empty.</p>"))
         return
+    for d in days:
+        write(f"days/{d['date']}.html", shell(nice(d["date"]), day_body(d), "../"))
     for w in weeks:
-        write(f"weeks/{w['week_ending']}.html", shell(f"Week ending {w['week_ending']}", week_body(w), "../"))
-    write("index.html", shell(t, week_body(weeks[-1])))
+        fri = date.fromisoformat(w["week_ending"])
+        wdays = [d for d in days if fri - timedelta(days=6) <= date.fromisoformat(d["date"]) <= fri and d["summary"]]
+        write(f"weeks/{w['week_ending']}.html", shell(f"Week ending {w['week_ending']}", week_body(w, wdays, "../"), "../"))
+    home = day_body(days[-1]) if days else week_body(weeks[-1])
+    if days and weeks:
+        lw = weeks[-1]
+        home += (f'<h2>Latest weekly recap</h2><div class="card"><a href="weeks/{lw["week_ending"]}.html"><b>Week ending {lw["week_ending"]}</b></a>'
+                 f'{paras(lw["summary"])}</div>')
+    write("index.html", shell(t, home))
     months, years = {}, {}
     for w in weeks:
         months.setdefault(w["week_ending"][:7], []).append(w)
         years.setdefault(w["week_ending"][:4], []).append(w)
+
+    def pct_cell(m):
+        if not m:
+            return "<td>–</td>"
+        v, s_ = chg(m, m["prev"], m["close"])
+        return f'<td class="{"up" if v >= 0 else "down"}">{s_}</td>'
+
     for ym, ws in months.items():
         d = datetime.strptime(ym, "%Y-%m").strftime("%B %Y")
-        rows = "".join(f'<tr><td><a href="../weeks/{w["week_ending"]}.html">{w["week_ending"]}</a></td>' +
-                       (lambda m: f'<td class="{"up" if chg(m, m["prev"], m["close"])[0] >= 0 else "down"}">{chg(m, m["prev"], m["close"])[1]}</td>' if m else "<td>–</td>")(w["markets"].get("sp500"))
-                       + "</tr>" for w in ws)
+        rows = "".join(f'<tr><td><a href="../weeks/{w["week_ending"]}.html">{w["week_ending"]}</a></td>{pct_cell(w["markets"].get("sp500"))}</tr>' for w in ws)
         kids = f'<h2>Weeks</h2><div class="scroll"><table><tr><th>Week ending</th><th>S&amp;P 500</th></tr>{rows}</table></div>'
         write(f"months/{ym}.html", shell(d, period_body(f"{d} summary", ws, "Month", kids), "../"))
     for y, ws in years.items():
-        ms = sorted({w["week_ending"][:7] for w in ws})
-        rows = ""
-        for ym in ms:
-            mw = months[ym]
-            sp = agg(mw).get("sp500")
-            cell = "–" if not sp else f'<span class="{"up" if chg(sp, sp["prev"], sp["close"])[0] >= 0 else "down"}">{chg(sp, sp["prev"], sp["close"])[1]}</span>'
-            tops = top_items(mw, 3)
-            rows += (f'<tr><td><a href="../months/{ym}.html">{datetime.strptime(ym, "%Y-%m").strftime("%B")}</a></td><td>{cell}</td></tr>')
+        rows = "".join(f'<tr><td><a href="../months/{ym}.html">{datetime.strptime(ym, "%Y-%m").strftime("%B")}</a></td>'
+                       f'{pct_cell(agg(months[ym]).get("sp500"))}</tr>' for ym in sorted({w["week_ending"][:7] for w in ws}))
         kids = f'<h2>By month</h2><div class="scroll"><table><tr><th>Month</th><th>S&amp;P 500</th></tr>{rows}</table></div>'
         write(f"years/{y}.html", shell(f"{y} summary", period_body(f"{y} summary", ws, "Year", kids), "../"))
     arch = "<h1>Archive</h1><h2>Years</h2><ul>" + "".join(f'<li><a href="years/{y}.html">{y}</a></li>' for y in sorted(years, reverse=True)) + "</ul>"
     arch += "<h2>Months</h2><ul>" + "".join(f'<li><a href="months/{m}.html">{datetime.strptime(m, "%Y-%m").strftime("%B %Y")}</a></li>' for m in sorted(months, reverse=True)) + "</ul>"
     arch += "<h2>Weeks</h2><ul>" + "".join(f'<li><a href="weeks/{w["week_ending"]}.html">Week ending {w["week_ending"]}</a></li>' for w in reversed(weeks)) + "</ul>"
+    bym = {}
+    for d in days:
+        bym.setdefault(d["date"][:7], []).append(d["date"])
+    arch += "<h2>Days</h2>" + "".join(
+        f'<details{" open" if i == 0 else ""}><summary>{datetime.strptime(m, "%Y-%m").strftime("%B %Y")} ({len(ds)})</summary><ul>'
+        + "".join(f'<li><a href="days/{x}.html">{nice(x)}</a></li>' for x in reversed(ds)) + "</ul></details>"
+        for i, (m, ds) in enumerate(sorted(bym.items(), reverse=True)))
     write("archive.html", shell(f"{t} · Archive", arch))
-    print(f"built {len(weeks)} weeks, {len(months)} months, {len(years)} years")
+    print(f"built {len(days)} days, {len(weeks)} weeks, {len(months)} months, {len(years)} years")
 
 
 if __name__ == "__main__":
@@ -319,8 +426,13 @@ if __name__ == "__main__":
     if cmd == "daily":
         collect()
         today = datetime.now(timezone.utc).date()
+        for back in (3, 2, 1):
+            ensure_day(today - timedelta(days=back))
         if today.weekday() == 5 or os.environ.get("FORCE_WEEKLY"):
             snapshot(last_friday(today))
+        build()
+    elif cmd == "day":
+        ensure_day(date.fromisoformat(sys.argv[2]), force=True)
         build()
     elif cmd == "snapshot":
         snapshot(date.fromisoformat(sys.argv[2]), force=True)
