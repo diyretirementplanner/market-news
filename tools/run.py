@@ -334,7 +334,7 @@ def update_sentiment(end, wanted=(), backfill=None):
     ser = {}
     for sid in ("SP500", "VIXCLS", "BAMLH0A0HYM2", "DGS10"):
         try:
-            ser[sid] = fred(sid, (end - timedelta(days=1600)).isoformat(), end.isoformat())
+            ser[sid] = fred(sid, (end - timedelta(days=2700)).isoformat(), end.isoformat())
         except Exception as e:
             print(f"sentiment data failed: {sid}: {e}", file=sys.stderr)
             return
@@ -420,14 +420,16 @@ draw();
 """
 
 
-def spark(max_points=400):
+def spark(max_points=1300):
     items = sorted(SENT.items())[-max_points:]
     if len(items) < 3:
         return ""
     data = json.dumps([[d, v["score"]] for d, v in items], separators=(",", ":"))
     zones = json.dumps([[a, b, c] for a, b, c in ZONES])
-    btn = "".join(f'<button data-n="{n}" aria-pressed="{"true" if n == 90 else "false"}">{t}</button>'
-                  for n, t in ((90, "90D"), (180, "6M"), (252, "1Y"), (9999, "All")))
+    ranges, btn = ((90, "90D"), (180, "6M"), (252, "1Y"), (756, "3Y")), ""
+    for k, (n, t) in enumerate(ranges):
+        if k == 0 or len(items) > ranges[k - 1][0] * 1.15:      # only offer a range that shows more than the previous one
+            btn += f'<button data-n="{n}" aria-pressed="{"true" if n == 90 else "false"}">{t}</button>'
     return ('<h2>Sentiment history</h2><div class="card" style="position:relative">'
             f'<div id="scbtn" class="btns">{btn}</div><div id="sc" style="position:relative"></div><div id="sctip" class="tip"></div>'
             '<noscript><p class="src">Enable JavaScript to see the interactive chart.</p></noscript>'
