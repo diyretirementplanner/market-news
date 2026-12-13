@@ -330,24 +330,56 @@ def compute_sentiment(ser):
     return out
 
 
+PRICES_PATH = DATA / "prices.json"
+PRICES = {}
+
+
+def load_prices():
+    return json.loads(PRICES_PATH.read_text()) if PRICES_PATH.exists() else {}
+
+
 def update_sentiment(end, wanted=(), backfill=None):
+    need = ["SP500", "VIXCLS", "BAMLH0A0HYM2", "DGS10"]
     ser = {}
-    for sid in ("SP500", "VIXCLS", "BAMLH0A0HYM2", "DGS10"):
+    for sid in need:
         try:
             ser[sid] = fred(sid, (end - timedelta(days=2700)).isoformat(), end.isoformat())
         except Exception as e:
             print(f"sentiment data failed: {sid}: {e}", file=sys.stderr)
             return
-    store, n = load_sent(), 0
+    for sid in {m["fred"] for m in CFG["markets"]} - set(need):      # extra series are only used for chart overlays
+        try:
+            ser[sid] = fred(sid, (end - timedelta(days=2700)).isoformat(), end.isoformat())
+        except Exception as e:
+            print(f"overlay data failed: {sid}: {e}", file=sys.stderr)
+    lookup = {sid: dict(v) for sid, v in ser.items()}
+
+    def at(sid, d):
+        for k in range(6):
+            v = lookup[sid].get(d - timedelta(days=k))
+            if v is not None:
+                return round(v, 2)
+
+    def selected(d):
+        return d in wanted or (backfill and d >= end - timedelta(days=backfill))
+
+    store, px, n, npx = load_sent(), load_prices(), 0, 0
     for d, rec in compute_sentiment(ser).items():
-        if d in wanted or (backfill and d >= end - timedelta(days=backfill)):
-            if store.get(d.isoformat()) != rec:
-                store[d.isoformat()] = rec
-                n += 1
-    if n:
-        SENT_PATH.parent.mkdir(parents=True, exist_ok=True)
-        SENT_PATH.write_text(json.dumps(dict(sorted(store.items())), indent=0))
-    print(f"sentiment: {n} entries added/updated")
+        if not selected(d):
+            continue
+        if store.get(d.isoformat()) != rec:
+            store[d.isoformat()] = rec
+            n += 1
+        row = {m["id"]: at(m["fred"], d) for m in CFG["markets"] if m["fred"] in lookup}
+        row = {k: v for k, v in row.items() if v is not None}
+        if row and px.get(d.isoformat()) != row:
+            px[d.isoformat()] = row
+            npx += 1
+    for path, obj, cnt in ((SENT_PATH, store, n), (PRICES_PATH, px, npx)):
+        if cnt:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(dict(sorted(obj.items())), separators=(",", ":")))
+    print(f"sentiment: {n} entries added/updated; prices: {npx}")
 
 
 def pt(s, r):
@@ -383,58 +415,95 @@ def sentiment_block(day, rec=None):
 
 SPARK_JS = r"""
 (function(){
-const D=__DATA__, Z=__ZONES__, M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const P=__DATA__, Z=__ZONES__, M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const box=document.getElementById('sc'), tip=document.getElementById('sctip');
-const W=720,H=280,L=34,R=12,T=12,B=30; let range=90;
+const W=720,H=300,L=34,R=50,T=12,B=30; const st={range:90,on:new Set(P.def)};
 const lab=v=>v<25?'Extreme fear':v<45?'Fear':v<=55?'Neutral':v<=75?'Greed':'Extreme greed';
-const fmt=d=>{const t=new Date(d+'T12:00:00Z');return t.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})};
+const fmtD=d=>new Date(d+'T12:00:00Z').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const raw=(id,v)=>P.kinds[id]==='yield'?v.toFixed(2)+'%':v.toLocaleString(undefined,{maximumFractionDigits:2});
+const chg=(id,v,b)=>P.kinds[id]==='yield'?(((v-b)*100>=0?'+':'')+((v-b)*100).toFixed(0)+' bp'):((v>=b?'+':'')+((v/b-1)*100).toFixed(1)+'%');
 function draw(){
-  const d=D.slice(-range), n=d.length, iw=W-L-R;
-  const x=i=>L+(n<2?0:i*iw/(n-1)), y=v=>T+(100-v)*(H-T-B)/100;
+  const N=P.d.length, n=Math.min(st.range,N), o=N-n, dates=P.d.slice(o), iw=W-L-R;
+  const x=i=>L+(n<2?0:i*iw/(n-1)), ys=v=>T+(100-v)*(H-T-B)/100, ph=H-T-B;
+  const sent=st.on.has('sent'), sel=P.ids.filter(id=>st.on.has(id));
+  const base={}, ser={}; let lo=Infinity, hi=-Infinity;
+  sel.forEach(id=>{const a=P.m[id].slice(o), b=a.find(v=>v!=null); base[id]=b;
+    ser[id]=a.map(v=>(v==null||!b)?null:v/b*100); ser[id].forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});});
+  const hasM=isFinite(lo); if(hasM){const pad=(hi-lo)*.08||1; lo-=pad; hi+=pad;}
+  const yr=v=>T+(hi-v)/(hi-lo)*ph;
   let s='';
-  Z.forEach(z=>{s+='<rect x="'+L+'" y="'+y(z[1])+'" width="'+iw+'" height="'+(y(z[0])-y(z[1]))+'" fill="'+z[2]+'" opacity=".14"/>'});
-  [0,25,50,75,100].forEach(v=>{s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+v+'</text>'});
+  if(sent){Z.forEach(z=>{s+='<rect x="'+L+'" y="'+ys(z[1])+'" width="'+iw+'" height="'+(ys(z[0])-ys(z[1]))+'" fill="'+z[2]+'" opacity=".14"/>'});
+    [0,25,50,75,100].forEach(v=>{s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(ys(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+v+'</text>'});}
+  if(hasM){const dec=(hi-lo)<10?1:0;
+    for(let k=0;k<5;k++){const v=lo+k*(hi-lo)/4; if(!sent) s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yr(v)+'" y2="'+yr(v)+'" stroke="var(--line)"/>';
+      s+='<text x="'+(W-R+6)+'" y="'+(yr(v)+4)+'" font-size="11" fill="var(--mute)">'+v.toFixed(dec)+'</text>';}
+    s+='<text x="'+(W-4)+'" y="'+(T-2)+'" font-size="9" fill="var(--mute)" text-anchor="end">rebased to 100</text>';}
+  if(!sent&&!hasM) s+='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="var(--mute)" font-size="13">Select a series above</text>';
   let last=-99;
-  d.forEach((r,i)=>{const m=r[0].slice(0,7);if(i===0||m!==d[i-1][0].slice(0,7)){
+  dates.forEach((dt,i)=>{const m=dt.slice(0,7); if(i===0||m!==dates[i-1].slice(0,7)){
     const mo=+m.slice(5)-1, lbl=M[mo]+((mo===0||i===0)?" '"+m.slice(2,4):'');
     s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--line)" stroke-dasharray="2 3"/>';
     if(x(i)-last>34){s+='<text x="'+x(i)+'" y="'+(H-10)+'" font-size="11" fill="var(--mute)" text-anchor="'+(i===0?'start':'middle')+'">'+lbl+'</text>';last=x(i);}}});
-  s+='<polyline fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" points="'+d.map((r,i)=>x(i).toFixed(1)+','+y(r[1]).toFixed(1)).join(' ')+'"/>';
-  s+='<line id="scx" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-opacity=".5" visibility="hidden"/><circle id="scd" r="4.5" fill="var(--acc)" stroke="var(--card)" stroke-width="2" visibility="hidden"/>';
-  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="touch-action:pan-y;display:block" role="img" aria-label="Sentiment history">'+s+'</svg>';
-  const svg=box.firstChild, cx=svg.querySelector('#scx'), cd=svg.querySelector('#scd');
+  const path=(arr,f)=>{let d='',pen=false;arr.forEach((v,i)=>{if(v==null){pen=false;return;}d+=(pen?'L':'M')+x(i).toFixed(1)+','+f(v).toFixed(1);pen=true;});return d;};
+  sel.forEach(id=>{s+='<path d="'+path(ser[id],yr)+'" fill="none" stroke="'+P.colors[id]+'" stroke-width="1.6" stroke-linejoin="round"/>';});
+  if(sent){s+='<path d="'+path(P.s.slice(o),ys)+'" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linejoin="round"/>';}
+  s+='<line id="scx" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-opacity=".5" visibility="hidden"/>';
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="touch-action:pan-y;display:block" role="img" aria-label="Sentiment history chart">'+s+'</svg>';
+  const svg=box.firstChild, cx=svg.querySelector('#scx');
   function move(e){const r=svg.getBoundingClientRect(), px=(e.clientX-r.left)*W/r.width;
-    const i=Math.max(0,Math.min(n-1,Math.round((px-L)/iw*(n-1)))), v=d[i];
-    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cd.setAttribute('cx',x(i));cd.setAttribute('cy',y(v[1]));
-    cx.setAttribute('visibility','visible');cd.setAttribute('visibility','visible');
-    tip.innerHTML='<b>'+fmt(v[0])+'</b><br>'+Math.round(v[1])+' · '+lab(v[1]);tip.style.display='block';
-    const bx=box.getBoundingClientRect(), tx=e.clientX-bx.left;
-    tip.style.left=Math.min(Math.max(tx-70,0),bx.width-150)+'px';tip.style.top='4px';}
-  function out(){cx.setAttribute('visibility','hidden');cd.setAttribute('visibility','hidden');tip.style.display='none';}
+    const i=Math.max(0,Math.min(n-1,Math.round((px-L)/iw*(n-1))));
+    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.setAttribute('visibility','visible');
+    let h='<b>'+fmtD(dates[i])+'</b>';
+    if(sent){const v=P.s[o+i];h+='<br><span style="color:var(--acc)">&#9632;</span> Sentiment '+Math.round(v)+' &middot; '+lab(v);}
+    sel.forEach(id=>{const v=P.m[id][o+i]; if(v!=null&&base[id]) h+='<br><span style="color:'+P.colors[id]+'">&#9632;</span> '+P.labels[id]+' '+raw(id,v)+' ('+chg(id,v,base[id])+')';});
+    tip.innerHTML=h;tip.style.display='block';
+    const bx=box.getBoundingClientRect(), tx=e.clientX-bx.left, tw=tip.offsetWidth;
+    tip.style.left=Math.min(Math.max(tx-tw/2,0),bx.width-tw)+'px';}
+  function out(){cx.setAttribute('visibility','hidden');tip.style.display='none';}
   svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',out);
 }
-document.querySelectorAll('#scbtn button').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.n;
+document.querySelectorAll('#scbtn button').forEach(b=>b.addEventListener('click',()=>{st.range=+b.dataset.n;
   document.querySelectorAll('#scbtn button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();}));
+document.querySelectorAll('#scchk input').forEach(c=>c.addEventListener('change',()=>{if(c.checked)st.on.add(c.dataset.id);else st.on.delete(c.dataset.id);draw();}));
 draw();
 })();
 """
+
+COLORS = ["#e07b39", "#8e5bd1", "#1a9e8f", "#c2397a", "#b8921a", "#3b8ed0", "#d9534f"]
 
 
 def spark(max_points=1300):
     items = sorted(SENT.items())[-max_points:]
     if len(items) < 3:
         return ""
-    data = json.dumps([[d, v["score"]] for d, v in items], separators=(",", ":"))
-    zones = json.dumps([[a, b, c] for a, b, c in ZONES])
+    dates = [d for d, _ in items]
+    m, labels, kinds, colors = {}, {}, {}, {}
+    for k, mk in enumerate(CFG["markets"]):
+        arr, last = [], None
+        for d in dates:
+            v = PRICES.get(d, {}).get(mk["id"])
+            last = v if v is not None else last                      # carry the last known value over gaps
+            arr.append(last)
+        if any(v is not None for v in arr):
+            m[mk["id"]] = arr
+            labels[mk["id"]], kinds[mk["id"]], colors[mk["id"]] = mk["label"], mk["kind"], COLORS[k % len(COLORS)]
+    ids = list(m)
+    P = {"d": dates, "s": [v["score"] for _, v in items], "m": m, "ids": ids, "labels": labels, "kinds": kinds,
+         "colors": colors, "def": ["sent"] + (["sp500"] if "sp500" in m else [])}
     ranges, btn = ((90, "90D"), (180, "6M"), (252, "1Y"), (756, "3Y")), ""
     for k, (n, t) in enumerate(ranges):
         if k == 0 or len(items) > ranges[k - 1][0] * 1.15:      # only offer a range that shows more than the previous one
             btn += f'<button data-n="{n}" aria-pressed="{"true" if n == 90 else "false"}">{t}</button>'
+    chk = ('<label><input type="checkbox" data-id="sent" checked><i style="background:var(--acc)"></i>Sentiment</label>' +
+           "".join(f'<label><input type="checkbox" data-id="{i}"{" checked" if i in P["def"] else ""}><i style="background:{colors[i]}"></i>{esc(labels[i])}</label>' for i in ids))
+    note = ("Tick markets to overlay them (right axis, rebased to 100 at the start of the range). " if ids else
+            "Market overlays appear after the next backfill. ")
     return ('<h2>Sentiment history</h2><div class="card" style="position:relative">'
-            f'<div id="scbtn" class="btns">{btn}</div><div id="sc" style="position:relative"></div><div id="sctip" class="tip"></div>'
+            f'<div id="scbtn" class="btns">{btn}</div><div id="scchk" class="chk">{chk}</div>'
+            '<div id="sc" style="position:relative"></div><div id="sctip" class="tip"></div>'
             '<noscript><p class="src">Enable JavaScript to see the interactive chart.</p></noscript>'
-            '<p class="src">Hover or tap the line for daily values. Shaded bands: extreme fear (0–25), fear, neutral (45–55), greed, extreme greed (75–100).</p></div>'
-            f'<script>{SPARK_JS.replace("__DATA__", data).replace("__ZONES__", zones)}</script>')
+            f'<p class="src">Hover or tap for daily values. {note}Shaded bands: extreme fear (0–25), fear, neutral (45–55), greed, extreme greed (75–100).</p></div>'
+            f'<script>{SPARK_JS.replace("__DATA__", json.dumps(P, separators=(",", ":"))).replace("__ZONES__", json.dumps([[a, b, c] for a, b, c in ZONES]))}</script>')
 
 
 def sent_line(start, end):
@@ -455,7 +524,7 @@ nav{font:.9rem system-ui,sans-serif}nav a{margin-right:14px}a{color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font:.9rem system-ui,sans-serif;background:var(--card);border:1px solid var(--line)}
 th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-size:.75rem;text-transform:uppercase}
-.btns{display:flex;gap:6px;margin-bottom:8px}.btns button{font:600 .8rem system-ui,sans-serif;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}.btns button[aria-pressed=true]{background:var(--acc);color:var(--card)}.tip{display:none;position:absolute;top:4px;width:150px;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:.8rem system-ui,sans-serif;z-index:2;margin-top:34px}.up{color:var(--up)}.down{color:var(--down)}.src{font:.8rem system-ui,sans-serif;color:var(--mute)}li{margin:.4rem 0}"""
+.btns{display:flex;gap:6px;margin-bottom:8px}.btns button{font:600 .8rem system-ui,sans-serif;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}.btns button[aria-pressed=true]{background:var(--acc);color:var(--card)}.tip{display:none;position:absolute;top:4px;min-width:150px;white-space:nowrap;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:.8rem system-ui,sans-serif;z-index:2;margin-top:34px}.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 8px;font:.82rem system-ui,sans-serif}.chk label{display:flex;align-items:center;gap:5px;cursor:pointer}.chk i{width:14px;height:3px;display:inline-block;border-radius:2px}.up{color:var(--up)}.down{color:var(--down)}.src{font:.8rem system-ui,sans-serif;color:var(--mute)}li{margin:.4rem 0}"""
 
 
 def shell(title, body, base=""):
@@ -568,6 +637,8 @@ def build():
     days = load_days()
     SENT.clear()
     SENT.update(load_sent())
+    PRICES.clear()
+    PRICES.update(load_prices())
     t = CFG["site_title"]
     if not weeks and not days:
         write("index.html", shell(t, f"<h1>{esc(t)}</h1><p>No snapshots yet.</p>"))
