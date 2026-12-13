@@ -20,6 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Collect, snapshot, build
         env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           FORCE_WEEKLY: ${{ inputs.force_weekly && '1' || '' }}
