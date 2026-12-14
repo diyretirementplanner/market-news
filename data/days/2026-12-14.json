@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-14",
+ "markets": {},
+ "summary": "",
+ "headlines": [],
+ "market_today": {
+  "summary": "In the coming trading week, investors may monitor ongoing discussions surrounding inflation and Federal Reserve monetary policy, following a period where market sentiment registered at 5 out of 100, indicating extreme fear, and the VIX rose to 26.23. With recent attention focused on inflation concerns and Federal Reserve officials discussing rate hikes, market participants will observe how new economic reports reflect these broader conditions.\n\nScheduled FOMC Press Releases across several days will offer insight into central bank communications. In addition, scheduled releases such as the Producer Price Index provide details on inflation trends, while the Advance Monthly Sales for Retail and Food Services alongside the Selected Real Retail Sales Series track retail spending. Later in the week, G.17 Industrial Production and Capacity Utilization, New Residential Construction, the Unemployment Insurance Weekly Claims Report, and the State Unemployment Insurance Weekly Claims Report present indicators covering industrial activity, the housing sector, and employment conditions.",
+  "events": [
+   {
+    "date": "2026-12-14",
+    "name": "FOMC Press Release"
+   }
+  ],
+  "source": "ahead"
+ }
+}

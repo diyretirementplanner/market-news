@@ -39,13 +39,6 @@
    "k": 2
   },
   {
-   "t": "New Permitting Law Will Lead to More Power Lines and Pipelines",
-   "u": "https://www.nytimes.com/2026/12/11/business/energy-environment/energy-demand-permits-data-centers.html",
-   "s": "NYT Business",
-   "d": "2026-12-12T01:42:15+00:00",
-   "k": 1
-  },
-  {
    "t": "Europe is betting on homegrown energy startups to power its AI ambitions",
    "u": "https://www.cnbc.com/2026/12/12/-europe-energy-startups-ai-power-demand.html",
    "s": "CNBC Top News",
@@ -57,6 +50,13 @@
    "u": "https://www.nytimes.com/2026/12/12/us/politics/ai-gun-crime-revelen-police.html",
    "s": "NYT Business",
    "d": "2026-12-12T10:00:09+00:00",
+   "k": 1
+  },
+  {
+   "t": "Iran War Could Usher in a New Energy World Order",
+   "u": "https://www.nytimes.com/2026/12/12/business/energy-environment/iran-war-oil-gas-renewable-energy-electric-vehicles.html",
+   "s": "NYT Business",
+   "d": "2026-12-12T10:01:04+00:00",
    "k": 1
   }
  ]
