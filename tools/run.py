@@ -6,10 +6,11 @@ Usage:
   python tools/run.py day 2026-12-11        # (re)build one day's snapshot
   python tools/run.py snapshot 2026-12-11   # (re)build the weekly snapshot for the week ending that Friday
   python tools/run.py ahead 2026-12-14      # (re)build "The Week Ahead" for the week starting that Monday
+  python tools/run.py eod                   # after the close: closing ETF prices + daily analysis for today
   python tools/run.py build            # regenerate docs/ from data/
 Standard library only. Optional: GEMINI_API_KEY (+ GEMINI_MODEL) for AI-written weekly summaries.
 """
-import csv, io, json, math, os, re, sys, html
+import csv, io, json, math, os, re, sys, time, html
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
@@ -19,6 +20,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA, DOCS = ROOT / "data", ROOT / "docs"
 CFG = json.loads((ROOT / "config.json").read_text())
+DEFAULT_ETFS = [
+    {"s": "SPY", "tracks": "S&P 500", "name": "SPDR S&P 500 ETF Trust", "tv": "AMEX:SPY"},
+    {"s": "QQQ", "tracks": "Nasdaq-100", "name": "Invesco QQQ Trust", "tv": "NASDAQ:QQQ"},
+    {"s": "DIA", "tracks": "Dow Jones Industrials", "name": "SPDR Dow Jones Industrial Average ETF", "tv": "AMEX:DIA"},
+    {"s": "IWM", "tracks": "Small caps (Russell 2000)", "name": "iShares Russell 2000 ETF", "tv": "AMEX:IWM"},
+    {"s": "GLD", "tracks": "Gold", "name": "SPDR Gold Shares", "tv": "AMEX:GLD"},
+    {"s": "USO", "tracks": "Crude oil", "name": "United States Oil Fund", "tv": "AMEX:USO"},
+    {"s": "TLT", "tracks": "Long-term Treasuries", "name": "iShares 20+ Year Treasury Bond ETF", "tv": "NASDAQ:TLT"},
+]
+
+
+def load_etfs():
+    return CFG.get("etfs") or DEFAULT_ETFS
+
+
 UA = {"User-Agent": "market-archive/1.0 (personal project)"}
 try:
     from zoneinfo import ZoneInfo
@@ -416,7 +432,7 @@ def gauge_svg(score):
             f'<text x="100" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">{score:.0f}</text></svg>')
 
 
-def sentiment_block(day, rec=None):
+def sentiment_block(day, rec=None, title="Market sentiment"):
     s = SENT.get(day)
     if not s:
         return ""
@@ -424,7 +440,7 @@ def sentiment_block(day, rec=None):
     tone = ""
     if rec and rec.get("news_tone") is not None:
         tone = f'<p class="src">AI news tone (from headlines, experimental): <b>{rec["news_tone"]}/100</b> · {label(rec["news_tone"])}</p>'
-    return ('<h2>Market sentiment</h2><div class="card" style="text-align:center">' + gauge_svg(s["score"]) +
+    return (f'<h2>{esc(title)}</h2><div class="card" style="text-align:center">' + gauge_svg(s["score"]) +
             f'<div><b>{label(s["score"])}</b></div></div><div class="scroll"><table><tr><th>Indicator</th><th>Score</th><th>Reading</th></tr>{rows}</table></div>' +
             tone + '<p class="src">Our own gauge (not CNN’s): each indicator is ranked against the past ~2 years, '
             '0 = extreme fear, 100 = extreme greed, then averaged.</p>')
@@ -614,8 +630,9 @@ def tomorrow_preview(target, force=False):
     recap = next((r for r in reversed(days) if r["summary"]), None)
     if recap:
         parts.append(f"MOST RECENT TRADING-DAY RECAP ({recap['date']})\n{recap['summary']}\n{nums(recap['markets'], 'previous close')}")
-    if days and days[-1]["headlines"]:
-        parts.append("LATEST HEADLINES\n" + heads(days[-1]["headlines"][:8]))
+    latest = next((r for r in reversed(days) if r["headlines"]), None)
+    if latest:
+        parts.append("LATEST HEADLINES\n" + heads(latest["headlines"][:8]))
     sent = load_sent()
     if sent:
         k = max(sent)
@@ -629,6 +646,112 @@ def tomorrow_preview(target, force=False):
     print(f"wrote {out}")
 
 
+# ---------- today's page: "Market Today" (morning) and end-of-day update (after the close) ----------
+def refresh_headlines(day):
+    """Once a day is over, replace its headline list with the full day's."""
+    p = day_path(day)
+    if not p.exists():
+        return
+    rec = json.loads(p.read_text())
+    start, end = et_range(day, day)
+    hl = pick(pool_between(start, end), CFG.get("day_top_n", 8))
+    if hl and hl != rec["headlines"]:
+        rec["headlines"] = hl
+        p.write_text(json.dumps(rec, indent=1))
+        print(f"refreshed headlines for {day}")
+
+
+def attach_market_today(rec, day):
+    """Re-use the outlook written the day before: Week Ahead on Mondays, Upcoming Tomorrow on Tuesday-Friday."""
+    if rec.get("market_today") or day.weekday() > 4:
+        return
+    src, kind = ((DATA / "ahead" / f"{day.isoformat()}.json", "ahead") if day.weekday() == 0
+                 else (DATA / "tomorrow" / f"{day.isoformat()}.json", "tomorrow"))
+    if src.exists():
+        j = json.loads(src.read_text())
+        events = [e for e in j["events"] if e.get("date", day.isoformat()) == day.isoformat()]
+        rec["market_today"] = {"summary": j["summary"], "events": events, "source": kind}
+
+
+def ensure_today(day):
+    p = day_path(day)
+    if p.exists():
+        rec = json.loads(p.read_text())
+    else:
+        start, end = et_range(day, day)
+        rec = {"date": day.isoformat(), "markets": {}, "summary": "",
+               "headlines": pick(pool_between(start, end), CFG.get("day_top_n", 8))}
+    before = json.dumps(rec, sort_keys=True)
+    attach_market_today(rec, day)
+    if not p.exists() or json.dumps(rec, sort_keys=True) != before:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(rec, indent=1))
+        print(f"wrote {p}")
+
+
+def eod_quotes(day):
+    """Closing ETF quotes from Alpha Vantage (free key: 25 calls/day, 5/min). Returns [] if today's close isn't published yet."""
+    key = os.environ.get("ALPHAVANTAGE_API_KEY")
+    if not key:
+        print("ALPHAVANTAGE_API_KEY not set; skipping closing prices", file=sys.stderr)
+        return []
+    out = []
+    for k, e in enumerate(load_etfs()):
+        if k:
+            time.sleep(13)                     # stay under 5 calls per minute
+        try:
+            raw = json.loads(get(f"https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol={e['s']}&apikey={key}", timeout=20))
+            q = raw.get("Global Quote") or {}
+            if q.get("07. latest trading day") != day.isoformat():
+                print(f"{e['s']}: close for {day} not available yet ({str(raw)[:100]})", file=sys.stderr)
+                if k == 0:
+                    return []                   # first symbol not updated: stop and save quota for the next attempt
+                continue
+            out.append({"s": e["s"], "tracks": e["tracks"], "name": e["name"], "price": float(q["05. price"]),
+                        "chg": float(q["09. change"]), "pct": float(q["10. change percent"].rstrip("%")),
+                        "prev": float(q["08. previous close"])})
+        except Exception as ex:
+            print(f"closing quote failed: {e['s']}: {ex}", file=sys.stderr)
+            if k == 0:
+                return []
+    return out
+
+
+def eod_run(force=False, now=None):
+    now = now or datetime.now(ET)
+    day = now.date()
+    if not force and (day.weekday() > 4 or now.hour < 16):
+        print("not a weekday after the close; skipping")
+        return
+    p = day_path(day)
+    if p.exists():
+        rec = json.loads(p.read_text())
+        if rec.get("etfs") and rec["summary"]:
+            print("end-of-day update already done")
+            return
+    collect()
+    ensure_today(day)
+    rec = json.loads(p.read_text())
+    etfs = rec.get("etfs") or eod_quotes(day)
+    if not etfs:
+        print("no closing prices yet; will retry on the next run")
+        return
+    start, end = et_range(day, day)
+    rec["headlines"] = pick(pool_between(start, end), CFG.get("day_top_n", 8)) or rec["headlines"]
+    rec["etfs"] = etfs
+    if not rec["summary"]:
+        lines = "\n".join(f"{q['s']} ({q['tracks']}): {q['price']:.2f}, {q['pct']:+.2f}% on the day" for q in etfs)
+        rec["summary"], tone = parse_day(gemini(
+            "Respond with ONLY a JSON object with two keys. \"summary\": one short paragraph (under 110 words) recapping today's US market "
+            "session. \"tone\": an integer 0-100 rating the overall tone of the headlines (0 = extremely fearful or pessimistic, 50 = neutral, "
+            "100 = extremely optimistic). " + RULES +
+            f"\n\nETF CLOSING PRICES (funds that track each market)\n{lines}\n\nHEADLINES\n{heads(rec['headlines'])}", as_json=True))
+        if tone is not None:
+            rec["news_tone"] = tone
+    p.write_text(json.dumps(rec, indent=1))
+    print(f"wrote end-of-day update for {day}")
+
+
 # ---------- site build ----------
 CSS = """:root{--bg:#f7f6f2;--card:#fff;--ink:#1c1c1a;--mute:#6b6a64;--line:#e4e2da;--up:#1a7f4b;--down:#b3321f;--acc:#24456e}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9b9a92;--line:#33332f;--up:#4cc38a;--down:#f0715c;--acc:#8fb4e8}}
@@ -639,7 +762,7 @@ nav{font:.9rem system-ui,sans-serif}nav a{margin-right:14px}a{color:var(--acc)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font:.9rem system-ui,sans-serif;background:var(--card);border:1px solid var(--line)}
 th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-size:.75rem;text-transform:uppercase}
-.btns{display:flex;gap:6px;margin-bottom:8px}.btns button{font:600 .8rem system-ui,sans-serif;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}.btns button[aria-pressed=true]{background:var(--acc);color:var(--card)}.tip{display:none;position:absolute;top:4px;min-width:150px;white-space:nowrap;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:.8rem system-ui,sans-serif;z-index:2;margin-top:34px}.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 8px;font:.82rem system-ui,sans-serif}.chk label{display:flex;align-items:center;gap:5px;cursor:pointer}.chk i{width:14px;height:3px;display:inline-block;border-radius:2px}.up{color:var(--up)}.down{color:var(--down)}.src{font:.8rem system-ui,sans-serif;color:var(--mute)}li{margin:.4rem 0}"""
+.btns{display:flex;gap:6px;margin-bottom:8px}.btns button{font:600 .8rem system-ui,sans-serif;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}.btns button[aria-pressed=true]{background:var(--acc);color:var(--card)}.tip{display:none;position:absolute;top:4px;min-width:150px;white-space:nowrap;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:.8rem system-ui,sans-serif;z-index:2;margin-top:34px}.etfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.etf{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:system-ui,sans-serif}.etf.pos{border-left-color:var(--up)}.etf.neg{border-left-color:var(--down)}.etf-top{display:flex;justify-content:space-between;align-items:center}.etf-top b{font-size:1.15rem}.badge{font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:4px;background:var(--acc);color:var(--card)}.etf-track{font-weight:600;font-size:.85rem}.etf-px{font-size:1.35rem;font-weight:700;margin:2px 0}.etf-chg{font-size:.85rem;font-weight:600}.pos .etf-chg{color:var(--up)}.neg .etf-chg{color:var(--down)}.etf-name{font-size:.7rem;color:var(--mute);margin-top:4px}.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 8px;font:.82rem system-ui,sans-serif}.chk label{display:flex;align-items:center;gap:5px;cursor:pointer}.chk i{width:14px;height:3px;display:inline-block;border-radius:2px}.up{color:var(--up)}.down{color:var(--down)}.src{font:.8rem system-ui,sans-serif;color:var(--mute)}li{margin:.4rem 0}"""
 
 
 def shell(title, body, base=""):
@@ -737,16 +860,66 @@ def week_body(w, days=(), prefix=""):
     return b
 
 
+WIDGET_JS = r"""
+(function(){
+const theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+function add(id,src,cfg){const box=document.getElementById(id); if(!box)return;
+  const w=document.createElement('div'); w.className='tradingview-widget-container__widget'; box.appendChild(w);
+  const s=document.createElement('script'); s.src='https://s3.tradingview.com/external-embedding/'+src; s.async=true;
+  s.text=JSON.stringify(Object.assign({colorTheme:theme,isTransparent:true,locale:'en'},cfg)); box.appendChild(s);}
+add('tvtape','embed-widget-ticker-tape.js',{symbols:__TAPE__,showSymbolLogo:false,displayMode:'adaptive'});
+add('tvover','embed-widget-market-overview.js',{dateRange:'1D',showChart:false,width:'100%',height:380,showSymbolLogo:false,tabs:[{title:'ETFs',symbols:__OVER__,originalTitle:'ETFs'}]});
+})();
+"""
+
+
+def widgets_block():
+    etfs = load_etfs()
+    tape = [{"proName": e.get("tv") or e["s"], "title": e["s"]} for e in etfs]
+    over = [{"s": e.get("tv") or e["s"], "d": f'{e["tracks"]} ({e["s"]})'} for e in etfs]
+    js = WIDGET_JS.replace("__TAPE__", json.dumps(tape)).replace("__OVER__", json.dumps(over))
+    return ('<h2>Markets now · ETFs (delayed)</h2><div id="tvtape" class="tradingview-widget-container"></div>'
+            '<div id="tvover" class="tradingview-widget-container" style="margin-top:10px;min-height:380px"></div>'
+            '<p class="src">Delayed quotes from <a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">TradingView</a> for '
+            'exchange-traded funds (ETFs) that follow each market, so these are fund prices, not index levels. '
+            'Replaced by closing prices after the market closes.</p>'
+            f'<script>{js}</script>')
+
+
+def etf_tiles(d):
+    tiles = ""
+    for q in d["etfs"]:
+        up = q["pct"] >= 0
+        tiles += (f'<div class="etf {"pos" if up else "neg"}"><div class="etf-top"><b>{esc(q["s"])}</b><span class="badge">ETF</span></div>'
+                  f'<div class="etf-track">{esc(q["tracks"])}</div><div class="etf-px">${q["price"]:,.2f}</div>'
+                  f'<div class="etf-chg">{"▲ +" if up else "▼ "}{q["pct"]:.2f}% ({q["chg"]:+.2f})</div><div class="etf-name">{esc(q["name"])}</div></div>')
+    return (f'<h2>End-of-day ETF prices</h2><div class="etfs">{tiles}</div>'
+            '<p class="src">Closing prices for exchange-traded funds (ETFs) that follow each market, so these are fund prices, not index levels. '
+            'Data: Alpha Vantage.</p>')
+
+
 def day_body(d):
+    today = et_today().isoformat()
     b = f'<h1>{nice(d["date"])}</h1><p class="src">Covers midnight to midnight, Eastern time.</p>'
+    mt = d.get("market_today")
+    if mt:
+        ev = "<ul>" + "".join(f'<li>{esc(e["name"])}</li>' for e in mt["events"]) + "</ul>" if mt["events"] else ""
+        b += (f'<h2>Market Today</h2><div class="card">{paras(mt["summary"]) if mt["summary"] else "<p>No outlook available.</p>"}{ev}'
+              '<p class="src">Written the day before, from the weekly outlook and the release calendar. AI-generated; not a forecast or investment advice.</p></div>')
+    if d.get("etfs"):
+        b += etf_tiles(d)
+    elif d["date"] == today and date.fromisoformat(d["date"]).weekday() < 5:
+        b += widgets_block()
     if d["summary"]:
-        b += f'<div class="card">{paras(d["summary"])}<p class="src">AI-generated from the headlines and data below.</p></div>'
+        b += f'<h2>Daily analysis</h2><div class="card">{paras(d["summary"])}<p class="src">AI-generated from the closing prices and headlines on this page.</p></div>'
     b += sentiment_block(d["date"], d)
     if d["markets"]:
         b += "<h2>Markets (day over day)</h2>" + market_table(d["markets"], "Day")
+    elif d["date"] == today:
+        b += '<p class="src">Closing index, yield and commodity figures and the sentiment reading are added the next morning.</p>'
     else:
         b += '<p class="src">No market data for this day (weekend, holiday, or not yet published).</p>'
-    return b + "<h2>Headlines</h2>" + (headline_list(d["headlines"]) if d["headlines"] else "<p>None collected.</p>")
+    return b + "<h2>Headlines</h2>" + (headline_list(d["headlines"]) if d["headlines"] else "<p>None collected yet.</p>")
 
 
 def period_body(title, weeks, label_, children_html="", rng=None):
@@ -794,7 +967,14 @@ def build():
     tomos = sorted((json.loads(p.read_text()) for p in td_.glob("*.json")), key=lambda a: a["date"]) if td_.exists() else []
     for a in tomos:
         write(f"tomorrow/{a['date']}.html", shell(f"Upcoming Tomorrow {a['date']}", f"<h1>Upcoming Tomorrow</h1>{tomorrow_card(a)}", "../"))
-    home = (day_body(days[-1]) + spark()) if days else week_body(weeks[-1])
+    if days:
+        home = day_body(days[-1])
+        if SENT and days[-1]["date"] not in SENT:
+            k = max(SENT)
+            home += sentiment_block(k, None, f"Market sentiment · latest reading, {short(k)}")
+        home += spark()
+    else:
+        home = week_body(weeks[-1])
     if days and weeks:
         lw = weeks[-1]
         home += (f'<h2>Latest weekly recap</h2><div class="card"><a href="weeks/{lw["week_ending"]}.html"><b>Week ending {lw["week_ending"]}</b></a>'
@@ -853,6 +1033,8 @@ if __name__ == "__main__":
         today = et_today()          # all day boundaries are Eastern time
         for back in (3, 2, 1):
             ensure_day(today - timedelta(days=back))
+        for back in (2, 1):
+            refresh_headlines(today - timedelta(days=back))
         yday = today - timedelta(days=1)
         update_sentiment(yday, wanted={yday - timedelta(days=k) for k in range(3)},
                          backfill=int(os.environ["BACKFILL_DAYS"]) if os.environ.get("BACKFILL_DAYS", "").isdigit() else None)
@@ -862,6 +1044,10 @@ if __name__ == "__main__":
             week_ahead(today + timedelta(days=7 - today.weekday()), force=bool(os.environ.get("FORCE_AHEAD")))
         if today.weekday() in (0, 1, 2, 3) or os.environ.get("FORCE_TOMORROW"):
             tomorrow_preview(today + timedelta(days=1), force=bool(os.environ.get("FORCE_TOMORROW")))
+        ensure_today(today)             # today's page, with "Market Today" taken from yesterday's outlook
+        build()
+    elif cmd == "eod":
+        eod_run(force=bool(os.environ.get("FORCE_EOD")))
         build()
     elif cmd == "ahead":
         week_ahead(date.fromisoformat(sys.argv[2]), force=True)
