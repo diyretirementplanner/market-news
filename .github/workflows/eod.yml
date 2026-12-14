@@ -1,0 +1,38 @@
+name: End-of-day update
+on:
+  schedule:
+    - cron: "30 21-23 * * 1-5"   # 4:30, 5:30, 6:30 p.m. EST (5:30-7:30 p.m. EDT); later runs retry if closing data isn't ready yet
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if it is before 4:00 p.m. ET or the day is already done"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: market-archive-push
+  cancel-in-progress: false
+jobs:
+  eod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Closing prices and daily analysis
+        env:
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FORCE_EOD: ${{ inputs.force && '1' || '' }}
+        run: python tools/run.py eod
+      - name: Commit changes
+        run: |
+          git config user.name "market-bot"
+          git config user.email "market-bot@users.noreply.github.com"
+          git add -A data docs
+          git diff --cached --quiet || git commit -m "End-of-day update"
+          git pull --rebase
+          git push
