@@ -12,6 +12,10 @@ on:
         description: "Regenerate The Week Ahead now"
         type: boolean
         default: false
+      force_tomorrow:
+        description: "Regenerate Upcoming Tomorrow now"
+        type: boolean
+        default: false
       backfill_days:
         description: "Backfill sentiment history for this many days (e.g. 365); leave blank normally"
         type: string
@@ -33,6 +37,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           BACKFILL_DAYS: ${{ inputs.backfill_days }}
           FORCE_WEEKLY: ${{ inputs.force_weekly && '1' || '' }}
+          FORCE_TOMORROW: ${{ inputs.force_tomorrow && '1' || '' }}
           FORCE_AHEAD: ${{ inputs.force_ahead && '1' || '' }}
         run: python tools/run.py daily
       - name: Commit changes
