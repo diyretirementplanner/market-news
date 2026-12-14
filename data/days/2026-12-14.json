@@ -1,7 +1,7 @@
 {
  "date": "2026-12-14",
  "markets": {},
- "summary": "",
+ "summary": "Major US index ETFs closed lower today. SPY dropped 1.11% to 697.43, QQQ fell 1.37% to 631.80, and DIA declined 1.00% to 485.31. Small caps also decreased, with IWM closing down 0.89% at 260.92. GLD fell 1.59% to finish at 335.36. Conversely, USO gained 0.54% to end at 129.57, and TLT rose 0.68% to close at 82.34.",
  "headlines": [],
  "market_today": {
   "summary": "In the coming trading week, investors may monitor ongoing discussions surrounding inflation and Federal Reserve monetary policy, following a period where market sentiment registered at 5 out of 100, indicating extreme fear, and the VIX rose to 26.23. With recent attention focused on inflation concerns and Federal Reserve officials discussing rate hikes, market participants will observe how new economic reports reflect these broader conditions.\n\nScheduled FOMC Press Releases across several days will offer insight into central bank communications. In addition, scheduled releases such as the Producer Price Index provide details on inflation trends, while the Advance Monthly Sales for Retail and Food Services alongside the Selected Real Retail Sales Series track retail spending. Later in the week, G.17 Industrial Production and Capacity Utilization, New Residential Construction, the Unemployment Insurance Weekly Claims Report, and the State Unemployment Insurance Weekly Claims Report present indicators covering industrial activity, the housing sector, and employment conditions.",
@@ -12,5 +12,71 @@
    }
   ],
   "source": "ahead"
- }
+ },
+ "etfs": [
+  {
+   "s": "SPY",
+   "tracks": "S&P 500",
+   "name": "SPDR S&P 500 ETF Trust",
+   "price": 697.43,
+   "chg": -7.86,
+   "pct": -1.1144,
+   "prev": 705.29
+  },
+  {
+   "s": "QQQ",
+   "tracks": "Nasdaq-100",
+   "name": "Invesco QQQ Trust",
+   "price": 631.8,
+   "chg": -8.77,
+   "pct": -1.3691,
+   "prev": 640.57
+  },
+  {
+   "s": "DIA",
+   "tracks": "Dow Jones Industrials",
+   "name": "SPDR Dow Jones Industrial Average ETF",
+   "price": 485.31,
+   "chg": -4.9,
+   "pct": -0.9996,
+   "prev": 490.21
+  },
+  {
+   "s": "IWM",
+   "tracks": "Small caps (Russell 2000)",
+   "name": "iShares Russell 2000 ETF",
+   "price": 260.92,
+   "chg": -2.33,
+   "pct": -0.8851,
+   "prev": 263.25
+  },
+  {
+   "s": "GLD",
+   "tracks": "Gold",
+   "name": "SPDR Gold Shares",
+   "price": 335.36,
+   "chg": -5.43,
+   "pct": -1.5934,
+   "prev": 340.79
+  },
+  {
+   "s": "USO",
+   "tracks": "Crude oil",
+   "name": "United States Oil Fund",
+   "price": 129.57,
+   "chg": 0.7,
+   "pct": 0.5432,
+   "prev": 128.87
+  },
+  {
+   "s": "TLT",
+   "tracks": "Long-term Treasuries",
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "price": 82.34,
+   "chg": 0.56,
+   "pct": 0.6848,
+   "prev": 81.78
+  }
+ ],
+ "news_tone": 50
 }
