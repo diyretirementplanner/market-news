@@ -602,6 +602,33 @@ def week_ahead(monday, force=False):
     print(f"wrote {out}")
 
 
+def tomorrow_preview(target, force=False):
+    """Short preview of `target` (the next calendar day), written on Monday-Thursday runs."""
+    out = DATA / "tomorrow" / f"{target.isoformat()}.json"
+    if out.exists() and not force:
+        print("tomorrow preview exists, skipping")
+        return
+    events = fred_calendar(target, target)
+    days = load_days()
+    parts = []
+    recap = next((r for r in reversed(days) if r["summary"]), None)
+    if recap:
+        parts.append(f"MOST RECENT TRADING-DAY RECAP ({recap['date']})\n{recap['summary']}\n{nums(recap['markets'], 'previous close')}")
+    if days and days[-1]["headlines"]:
+        parts.append("LATEST HEADLINES\n" + heads(days[-1]["headlines"][:8]))
+    sent = load_sent()
+    if sent:
+        k = max(sent)
+        parts.append(f"MARKET SENTIMENT GAUGE ({k}): {sent[k]['score']:.0f}/100, {label(sent[k]['score'])}")
+    parts.append(f"SCHEDULED DATA RELEASES ON {target.isoformat()}\n" + ("\n".join(f"- {e['name']}" for e in events) if events else "(none supplied)"))
+    summary = gemini("Write 'Upcoming Tomorrow', a neutral preview (under 110 words, one short paragraph) of what investors may be watching "
+                     f"on {target.strftime('%A, %B %d')}. Explain in general terms why any scheduled releases matter. Do not predict prices or "
+                     "outcomes. Mention a scheduled event only if it appears in the list below. " + RULES + "\n\n" + "\n\n".join(parts))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"date": target.isoformat(), "events": events, "summary": summary}, indent=1))
+    print(f"wrote {out}")
+
+
 # ---------- site build ----------
 CSS = """:root{--bg:#f7f6f2;--card:#fff;--ink:#1c1c1a;--mute:#6b6a64;--line:#e4e2da;--up:#1a7f4b;--down:#b3321f;--acc:#24456e}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9b9a92;--line:#33332f;--up:#4cc38a;--down:#f0715c;--acc:#8fb4e8}}
@@ -687,6 +714,14 @@ def ahead_card(a, link=""):
     return b + '<p class="src">AI-generated from last week’s data and the FRED release calendar. Not a forecast or investment advice.</p></div>'
 
 
+def tomorrow_card(a, link=""):
+    head = f'<a href="{link}"><b>{nice(a["date"])}</b></a>' if link else f'<b>{nice(a["date"])}</b>'
+    b = f'<div class="card">{head}{paras(a["summary"]) if a["summary"] else "<p>No analysis available.</p>"}'
+    if a["events"]:
+        b += "<ul>" + "".join(f'<li>{esc(e["name"])}</li>' for e in a["events"]) + "</ul>"
+    return b + '<p class="src">AI-generated from the latest data and the FRED release calendar. Not a forecast or investment advice.</p></div>'
+
+
 def week_body(w, days=(), prefix=""):
     fri = date.fromisoformat(w["week_ending"])
     b = f'<h1>Week ending {w["week_ending"]}</h1>'
@@ -755,15 +790,21 @@ def build():
     aheads = sorted((json.loads(p.read_text()) for p in ad.glob("*.json")), key=lambda a: a["week_start"]) if ad.exists() else []
     for a in aheads:
         write(f"ahead/{a['week_start']}.html", shell(f"The Week Ahead {a['week_start']}", f"<h1>The Week Ahead</h1>{ahead_card(a)}", "../"))
+    td_ = DATA / "tomorrow"
+    tomos = sorted((json.loads(p.read_text()) for p in td_.glob("*.json")), key=lambda a: a["date"]) if td_.exists() else []
+    for a in tomos:
+        write(f"tomorrow/{a['date']}.html", shell(f"Upcoming Tomorrow {a['date']}", f"<h1>Upcoming Tomorrow</h1>{tomorrow_card(a)}", "../"))
     home = (day_body(days[-1]) + spark()) if days else week_body(weeks[-1])
-    if aheads:                      # show from Sunday through Friday of that week; the Saturday recap takes over
-        ws, td = date.fromisoformat(aheads[-1]["week_start"]), et_today()
-        if ws - timedelta(days=1) <= td < ws + timedelta(days=5):
-            home += "<h2>The Week Ahead</h2>" + ahead_card(aheads[-1], f"ahead/{aheads[-1]['week_start']}.html")
     if days and weeks:
         lw = weeks[-1]
         home += (f'<h2>Latest weekly recap</h2><div class="card"><a href="weeks/{lw["week_ending"]}.html"><b>Week ending {lw["week_ending"]}</b></a>'
                  f'{paras(lw["summary"])}</div>')
+    if aheads:                      # shown Sunday through Friday of that week; the Saturday recap takes over
+        ws, td = date.fromisoformat(aheads[-1]["week_start"]), et_today()
+        if ws - timedelta(days=1) <= td < ws + timedelta(days=5):
+            home += "<h2>The Week Ahead</h2>" + ahead_card(aheads[-1], f"ahead/{aheads[-1]['week_start']}.html")
+    if tomos and date.fromisoformat(tomos[-1]["date"]) == et_today() + timedelta(days=1):    # Mon-Thu runs preview Tue-Fri
+        home += "<h2>Upcoming Tomorrow</h2>" + tomorrow_card(tomos[-1], f"tomorrow/{tomos[-1]['date']}.html")
     write("index.html", shell(t, home))
     months, years = {}, {}
     for w in weeks:
@@ -791,6 +832,9 @@ def build():
     arch += "<h2>Weeks</h2><ul>" + "".join(f'<li><a href="weeks/{w["week_ending"]}.html">Week ending {w["week_ending"]}</a></li>' for w in reversed(weeks)) + "</ul>"
     if aheads:
         arch += "<h2>The Week Ahead</h2><ul>" + "".join(f'<li><a href="ahead/{a["week_start"]}.html">Week of {a["week_start"]}</a></li>' for a in reversed(aheads)) + "</ul>"
+    if tomos:
+        arch += (f"<h2>Upcoming Tomorrow</h2><details><summary>Show all ({len(tomos)})</summary><ul>" +
+                 "".join(f'<li><a href="tomorrow/{a["date"]}.html">{nice(a["date"])}</a></li>' for a in reversed(tomos)) + "</ul></details>")
     bym = {}
     for d in days:
         bym.setdefault(d["date"][:7], []).append(d["date"])
@@ -816,9 +860,14 @@ if __name__ == "__main__":
             snapshot(last_friday(today))
         if today.weekday() == 6 or os.environ.get("FORCE_AHEAD"):
             week_ahead(today + timedelta(days=7 - today.weekday()), force=bool(os.environ.get("FORCE_AHEAD")))
+        if today.weekday() in (0, 1, 2, 3) or os.environ.get("FORCE_TOMORROW"):
+            tomorrow_preview(today + timedelta(days=1), force=bool(os.environ.get("FORCE_TOMORROW")))
         build()
     elif cmd == "ahead":
         week_ahead(date.fromisoformat(sys.argv[2]), force=True)
+        build()
+    elif cmd == "tomorrow":
+        tomorrow_preview(date.fromisoformat(sys.argv[2]), force=True)
         build()
     elif cmd == "day":
         ensure_day(date.fromisoformat(sys.argv[2]), force=True)
