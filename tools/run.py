@@ -5,6 +5,7 @@ Usage:
   python tools/run.py daily            # collect headlines; snapshot yesterday (+ retry last 2 days); on Saturdays also the week; build
   python tools/run.py day 2026-12-11        # (re)build one day's snapshot
   python tools/run.py snapshot 2026-12-11   # (re)build the weekly snapshot for the week ending that Friday
+  python tools/run.py ahead 2026-12-14      # (re)build "The Week Ahead" for the week starting that Monday
   python tools/run.py build            # regenerate docs/ from data/
 Standard library only. Optional: GEMINI_API_KEY (+ GEMINI_MODEL) for AI-written weekly summaries.
 """
@@ -19,6 +20,22 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA, DOCS = ROOT / "data", ROOT / "docs"
 CFG = json.loads((ROOT / "config.json").read_text())
 UA = {"User-Agent": "market-archive/1.0 (personal project)"}
+try:
+    from zoneinfo import ZoneInfo
+    ET = ZoneInfo("America/New_York")
+except Exception:                      # fallback: fixed EST if tz data is missing
+    ET = timezone(timedelta(hours=-5))
+
+
+def et_today():
+    return datetime.now(ET).date()
+
+
+def et_range(d0, d1):
+    """UTC start/end of the Eastern-time calendar days d0..d1 (inclusive)."""
+    mid = datetime.min.time()
+    return (datetime.combine(d0, mid, ET).astimezone(timezone.utc),
+            datetime.combine(d1 + timedelta(days=1), mid, ET).astimezone(timezone.utc))
 esc = html.escape
 
 
@@ -230,9 +247,9 @@ def ensure_day(day, force=False):
     if p.exists() and not force:
         rec = json.loads(p.read_text())
     else:
-        start = datetime.combine(day, datetime.min.time(), timezone.utc)
+        start, end = et_range(day, day)
         rec = {"date": day.isoformat(), "markets": {}, "summary": "",
-               "headlines": pick(pool_between(start, start + timedelta(days=1)), CFG.get("day_top_n", 8))}
+               "headlines": pick(pool_between(start, end), CFG.get("day_top_n", 8))}
     before = json.dumps(rec, sort_keys=True)
     weekday = day.weekday() < 5
     if weekday and not rec["markets"]:
@@ -256,8 +273,8 @@ def snapshot(friday, force=False):
     if out.exists() and not force:
         print("snapshot exists, skipping")
         return
-    start = datetime.combine(friday - timedelta(days=6), datetime.min.time(), timezone.utc)
-    top = pick(pool_between(start, start + timedelta(days=7)), CFG["top_n"])
+    start, end = et_range(friday - timedelta(days=6), friday)
+    top = pick(pool_between(start, end), CFG["top_n"])
     markets = market_snapshot(friday)
     dsum = [(r["date"], r["summary"]) for r in load_days()
             if friday - timedelta(days=6) <= date.fromisoformat(r["date"]) <= friday and r["summary"]]
@@ -525,6 +542,66 @@ def sent_line(start, end):
     return f'<p class="src">Average market sentiment: <b>{a:.0f} ({label(a)})</b> · range {min(v):.0f}–{max(v):.0f} · {len(v)} trading days</p>'
 
 
+# ---------- The Week Ahead (Sundays) ----------
+KEY_RELEASES = ["employment situation", "consumer price index", "producer price index", "gross domestic product",
+                "personal income and outlays", "retail sales", "advance monthly sales", "industrial production",
+                "housing starts", "new residential", "unemployment insurance weekly claims", "fomc", "job openings",
+                "existing home sales", "consumer sentiment", "durable goods", "employment cost", "beige book"]
+
+
+def fred_calendar(start, end):
+    """Key scheduled US data releases from the FRED release calendar (needs FRED_API_KEY)."""
+    key = os.environ.get("FRED_API_KEY")
+    if not key:
+        return []
+    url = ("https://api.stlouisfed.org/fred/releases/dates?"
+           f"api_key={key}&file_type=json&realtime_start={start.isoformat()}&realtime_end={end.isoformat()}"
+           "&include_release_dates_with_no_data=true&order_by=release_date&sort_order=asc&limit=1000")
+    try:
+        rows = json.loads(get(url, timeout=20)).get("release_dates", [])
+    except Exception as e:
+        print(f"release calendar failed: {e}", file=sys.stderr)
+        return []
+    words = [w.lower() for w in CFG.get("calendar_keywords", KEY_RELEASES)]
+    out, seen = [], set()
+    for r in rows:
+        name, d = r.get("release_name", ""), r.get("date", "")
+        if start.isoformat() <= d <= end.isoformat() and any(w in name.lower() for w in words) and (d, name) not in seen:
+            seen.add((d, name))
+            out.append({"date": d, "name": name})
+    return out
+
+
+def week_ahead(monday, force=False):
+    out = DATA / "ahead" / f"{monday.isoformat()}.json"
+    if out.exists() and not force:
+        print("week ahead exists, skipping")
+        return
+    events = fred_calendar(monday, monday + timedelta(days=4))
+    wd = DATA / "weeks"
+    files = sorted(wd.glob("*.json")) if wd.exists() else []
+    parts = []
+    if files:
+        w = json.loads(files[-1].read_text())
+        if w["markets"]:
+            parts.append("LAST WEEK'S MARKET MOVES\n" + nums(w["markets"], "prior week"))
+        if w["summary"]:
+            parts.append("LAST WEEK'S RECAP\n" + w["summary"])
+        if w["headlines"]:
+            parts.append("RECENT HEADLINES\n" + heads(w["headlines"][:10]))
+    sent = load_sent()
+    if sent:
+        k = max(sent)
+        parts.append(f"MARKET SENTIMENT GAUGE ({k}): {sent[k]['score']:.0f}/100, {label(sent[k]['score'])}")
+    parts.append("SCHEDULED DATA RELEASES NEXT WEEK\n" + ("\n".join(f"- {e['date']}: {e['name']}" for e in events) if events else "(none supplied)"))
+    summary = gemini("Write 'The Week Ahead', a neutral analysis (under 200 words, two short paragraphs) for the coming trading week: "
+                     "the themes investors may be watching and, in general terms, why the scheduled releases matter. Do not predict prices "
+                     "or outcomes. Mention a scheduled event only if it appears in the list below. " + RULES + "\n\n" + "\n\n".join(parts))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"week_start": monday.isoformat(), "events": events, "summary": summary}, indent=1))
+    print(f"wrote {out}")
+
+
 # ---------- site build ----------
 CSS = """:root{--bg:#f7f6f2;--card:#fff;--ink:#1c1c1a;--mute:#6b6a64;--line:#e4e2da;--up:#1a7f4b;--down:#b3321f;--acc:#24456e}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9b9a92;--line:#33332f;--up:#4cc38a;--down:#f0715c;--acc:#8fb4e8}}
@@ -597,6 +674,19 @@ def nice(d):
     return datetime.strptime(d, "%Y-%m-%d").strftime("%A, %B %d, %Y").replace(" 0", " ")
 
 
+def short(d):
+    return datetime.strptime(d, "%Y-%m-%d").strftime("%a %b %d").replace(" 0", " ")
+
+
+def ahead_card(a, link=""):
+    ws = datetime.strptime(a["week_start"], "%Y-%m-%d").strftime("%B %d, %Y").replace(" 0", " ")
+    head = f'<a href="{link}"><b>Week of {ws}</b></a>' if link else f"<b>Week of {ws}</b>"
+    b = f'<div class="card">{head}{paras(a["summary"]) if a["summary"] else "<p>No analysis available.</p>"}'
+    if a["events"]:
+        b += "<ul>" + "".join(f'<li>{short(e["date"])}: {esc(e["name"])}</li>' for e in a["events"]) + "</ul>"
+    return b + '<p class="src">AI-generated from last week’s data and the FRED release calendar. Not a forecast or investment advice.</p></div>'
+
+
 def week_body(w, days=(), prefix=""):
     fri = date.fromisoformat(w["week_ending"])
     b = f'<h1>Week ending {w["week_ending"]}</h1>'
@@ -613,7 +703,7 @@ def week_body(w, days=(), prefix=""):
 
 
 def day_body(d):
-    b = f'<h1>{nice(d["date"])}</h1>'
+    b = f'<h1>{nice(d["date"])}</h1><p class="src">Covers midnight to midnight, Eastern time.</p>'
     if d["summary"]:
         b += f'<div class="card">{paras(d["summary"])}<p class="src">AI-generated from the headlines and data below.</p></div>'
     b += sentiment_block(d["date"], d)
@@ -661,7 +751,15 @@ def build():
         fri = date.fromisoformat(w["week_ending"])
         wdays = [d for d in days if fri - timedelta(days=6) <= date.fromisoformat(d["date"]) <= fri and d["summary"]]
         write(f"weeks/{w['week_ending']}.html", shell(f"Week ending {w['week_ending']}", week_body(w, wdays, "../"), "../"))
+    ad = DATA / "ahead"
+    aheads = sorted((json.loads(p.read_text()) for p in ad.glob("*.json")), key=lambda a: a["week_start"]) if ad.exists() else []
+    for a in aheads:
+        write(f"ahead/{a['week_start']}.html", shell(f"The Week Ahead {a['week_start']}", f"<h1>The Week Ahead</h1>{ahead_card(a)}", "../"))
     home = (day_body(days[-1]) + spark()) if days else week_body(weeks[-1])
+    if aheads:                      # show from Sunday through Friday of that week; the Saturday recap takes over
+        ws, td = date.fromisoformat(aheads[-1]["week_start"]), et_today()
+        if ws - timedelta(days=1) <= td < ws + timedelta(days=5):
+            home += "<h2>The Week Ahead</h2>" + ahead_card(aheads[-1], f"ahead/{aheads[-1]['week_start']}.html")
     if days and weeks:
         lw = weeks[-1]
         home += (f'<h2>Latest weekly recap</h2><div class="card"><a href="weeks/{lw["week_ending"]}.html"><b>Week ending {lw["week_ending"]}</b></a>'
@@ -691,6 +789,8 @@ def build():
     arch = "<h1>Archive</h1><h2>Years</h2><ul>" + "".join(f'<li><a href="years/{y}.html">{y}</a></li>' for y in sorted(years, reverse=True)) + "</ul>"
     arch += "<h2>Months</h2><ul>" + "".join(f'<li><a href="months/{m}.html">{datetime.strptime(m, "%Y-%m").strftime("%B %Y")}</a></li>' for m in sorted(months, reverse=True)) + "</ul>"
     arch += "<h2>Weeks</h2><ul>" + "".join(f'<li><a href="weeks/{w["week_ending"]}.html">Week ending {w["week_ending"]}</a></li>' for w in reversed(weeks)) + "</ul>"
+    if aheads:
+        arch += "<h2>The Week Ahead</h2><ul>" + "".join(f'<li><a href="ahead/{a["week_start"]}.html">Week of {a["week_start"]}</a></li>' for a in reversed(aheads)) + "</ul>"
     bym = {}
     for d in days:
         bym.setdefault(d["date"][:7], []).append(d["date"])
@@ -706,7 +806,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
     if cmd == "daily":
         collect()
-        today = datetime.now(timezone.utc).date()
+        today = et_today()          # all day boundaries are Eastern time
         for back in (3, 2, 1):
             ensure_day(today - timedelta(days=back))
         yday = today - timedelta(days=1)
@@ -714,6 +814,11 @@ if __name__ == "__main__":
                          backfill=int(os.environ["BACKFILL_DAYS"]) if os.environ.get("BACKFILL_DAYS", "").isdigit() else None)
         if today.weekday() == 5 or os.environ.get("FORCE_WEEKLY"):
             snapshot(last_friday(today))
+        if today.weekday() == 6 or os.environ.get("FORCE_AHEAD"):
+            week_ahead(today + timedelta(days=7 - today.weekday()), force=bool(os.environ.get("FORCE_AHEAD")))
+        build()
+    elif cmd == "ahead":
+        week_ahead(date.fromisoformat(sys.argv[2]), force=True)
         build()
     elif cmd == "day":
         ensure_day(date.fromisoformat(sys.argv[2]), force=True)
