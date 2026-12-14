@@ -417,7 +417,7 @@ SPARK_JS = r"""
 (function(){
 const P=__DATA__, Z=__ZONES__, M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const box=document.getElementById('sc'), tip=document.getElementById('sctip');
-const W=720,H=300,L=34,R=50,T=12,B=30; const st={range:90,on:new Set(P.def)};
+const W=720,H=300,L=34,R=58,T=12,B=30; const st={range:90,on:new Set(P.def)};
 const lab=v=>v<25?'Extreme fear':v<45?'Fear':v<=55?'Neutral':v<=75?'Greed':'Extreme greed';
 const fmtD=d=>new Date(d+'T12:00:00Z').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 const raw=(id,v)=>P.kinds[id]==='yield'?v.toFixed(2)+'%':v.toLocaleString(undefined,{maximumFractionDigits:2});
@@ -426,18 +426,23 @@ function draw(){
   const N=P.d.length, n=Math.min(st.range,N), o=N-n, dates=P.d.slice(o), iw=W-L-R;
   const x=i=>L+(n<2?0:i*iw/(n-1)), ys=v=>T+(100-v)*(H-T-B)/100, ph=H-T-B;
   const sent=st.on.has('sent'), sel=P.ids.filter(id=>st.on.has(id));
+  const single=!sent&&sel.length===1, multi=!sent&&sel.length>1;   // no sentiment: one market gets its own scale, several get none
   const base={}, ser={}; let lo=Infinity, hi=-Infinity;
   sel.forEach(id=>{const a=P.m[id].slice(o), b=a.find(v=>v!=null); base[id]=b;
-    ser[id]=a.map(v=>(v==null||!b)?null:v/b*100); ser[id].forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});});
+    ser[id]=a.map(v=>(v==null||!b)?null:(single?v:v/b*100)); ser[id].forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});});
   const hasM=isFinite(lo); if(hasM){const pad=(hi-lo)*.08||1; lo-=pad; hi+=pad;}
   const yr=v=>T+(hi-v)/(hi-lo)*ph;
   let s='';
   if(sent){Z.forEach(z=>{s+='<rect x="'+L+'" y="'+ys(z[1])+'" width="'+iw+'" height="'+(ys(z[0])-ys(z[1]))+'" fill="'+z[2]+'" opacity=".14"/>'});
     [0,25,50,75,100].forEach(v=>{s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ys(v)+'" y2="'+ys(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(ys(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+v+'</text>'});}
-  if(hasM){const dec=(hi-lo)<10?1:0;
-    for(let k=0;k<5;k++){const v=lo+k*(hi-lo)/4; if(!sent) s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yr(v)+'" y2="'+yr(v)+'" stroke="var(--line)"/>';
-      s+='<text x="'+(W-R+6)+'" y="'+(yr(v)+4)+'" font-size="11" fill="var(--mute)">'+v.toFixed(dec)+'</text>';}
-    s+='<text x="'+(W-4)+'" y="'+(T-2)+'" font-size="9" fill="var(--mute)" text-anchor="end">rebased to 100</text>';}
+  if(hasM){
+    const cap=t=>'<text x="'+(W-4)+'" y="'+(T-2)+'" font-size="9" fill="var(--mute)" text-anchor="end">'+t+'</text>';
+    if(multi){s+=cap('rebased to range start (no scale)');}
+    else{const id1=sel[0], yl=single&&P.kinds[id1]==='yield', rg=hi-lo;
+      const dec=single?(yl?2:(rg<10?2:rg<100?1:0)):(rg<10?1:0);
+      for(let k=0;k<5;k++){const v=lo+k*rg/4; if(!sent) s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yr(v)+'" y2="'+yr(v)+'" stroke="var(--line)"/>';
+        s+='<text x="'+(W-R+6)+'" y="'+(yr(v)+4)+'" font-size="11" fill="var(--mute)">'+v.toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec})+(yl?'%':'')+'</text>';}
+      s+=cap(single?P.labels[id1]:'rebased to 100');}}
   if(!sent&&!hasM) s+='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="var(--mute)" font-size="13">Select a series above</text>';
   const cand=[];
   dates.forEach((dt,i)=>{const m=dt.slice(0,7); if(i===0||m!==dates[i-1].slice(0,7)){
