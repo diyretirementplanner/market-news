@@ -1,7 +1,7 @@
 {
  "date": "2026-12-15",
  "markets": {},
- "summary": "",
+ "summary": "In today's market session, major US equity tracking ETFs closed lower. SPY, tracking the S&P 500, fell 1.27% to 688.57, DIA dropped 1.60% to 477.56, and QQQ decreased 0.83% to 626.53. Small caps fund IWM lost 1.26% to finish at 256.57. In other asset classes, crude oil fund USO declined 1.68% to 127.39, and long-term Treasuries fund TLT fell 0.01% to 82.33. Conversely, gold fund GLD posted gains, rising 1.12% to end the day at 339.13.",
  "headlines": [],
  "market_today": {
   "summary": "Upcoming tomorrow, on Tuesday, December 15, investors will monitor the FOMC Press Release and the Producer Price Index. These scheduled releases matter to investors seeking insight into inflation and the direction of Federal Reserve policy. Market participants watch these announcements closely as Fed officials have worried that inflation is getting worse and have pressed the case for more rate hikes, while markets fear tighter Fed policy will choke economic growth.",
@@ -16,5 +16,71 @@
    }
   ],
   "source": "tomorrow"
- }
+ },
+ "etfs": [
+  {
+   "s": "SPY",
+   "tracks": "S&P 500",
+   "name": "SPDR S&P 500 ETF Trust",
+   "price": 688.57,
+   "chg": -8.86,
+   "pct": -1.2704,
+   "prev": 697.43
+  },
+  {
+   "s": "QQQ",
+   "tracks": "Nasdaq-100",
+   "name": "Invesco QQQ Trust",
+   "price": 626.53,
+   "chg": -5.27,
+   "pct": -0.8341,
+   "prev": 631.8
+  },
+  {
+   "s": "DIA",
+   "tracks": "Dow Jones Industrials",
+   "name": "SPDR Dow Jones Industrial Average ETF",
+   "price": 477.56,
+   "chg": -7.75,
+   "pct": -1.5969,
+   "prev": 485.31
+  },
+  {
+   "s": "IWM",
+   "tracks": "Small caps (Russell 2000)",
+   "name": "iShares Russell 2000 ETF",
+   "price": 256.57,
+   "chg": -3.2823,
+   "pct": -1.2632,
+   "prev": 259.8523
+  },
+  {
+   "s": "GLD",
+   "tracks": "Gold",
+   "name": "SPDR Gold Shares",
+   "price": 339.13,
+   "chg": 3.77,
+   "pct": 1.1242,
+   "prev": 335.36
+  },
+  {
+   "s": "USO",
+   "tracks": "Crude oil",
+   "name": "United States Oil Fund",
+   "price": 127.39,
+   "chg": -2.18,
+   "pct": -1.6825,
+   "prev": 129.57
+  },
+  {
+   "s": "TLT",
+   "tracks": "Long-term Treasuries",
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "price": 82.33,
+   "chg": -0.01,
+   "pct": -0.0121,
+   "prev": 82.34
+  }
+ ],
+ "news_tone": 50
 }
