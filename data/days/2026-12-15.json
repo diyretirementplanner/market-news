@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-15",
+ "markets": {},
+ "summary": "",
+ "headlines": [],
+ "market_today": {
+  "summary": "Upcoming tomorrow, on Tuesday, December 15, investors will monitor the FOMC Press Release and the Producer Price Index. These scheduled releases matter to investors seeking insight into inflation and the direction of Federal Reserve policy. Market participants watch these announcements closely as Fed officials have worried that inflation is getting worse and have pressed the case for more rate hikes, while markets fear tighter Fed policy will choke economic growth.",
+  "events": [
+   {
+    "date": "2026-12-15",
+    "name": "FOMC Press Release"
+   },
+   {
+    "date": "2026-12-15",
+    "name": "Producer Price Index"
+   }
+  ],
+  "source": "tomorrow"
+ }
+}
