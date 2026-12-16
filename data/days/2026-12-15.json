@@ -1,6 +1,31 @@
 {
  "date": "2026-12-15",
- "markets": {},
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 6893.46,
+   "prev": 6984.58
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 47713.51,
+   "prev": 48499.55
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 23106.43,
+   "prev": 23308.75
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 44470.97,
+   "prev": 44237.8
+  }
+ },
  "summary": "In today's market session, major US equity tracking ETFs closed lower. SPY, tracking the S&P 500, fell 1.27% to 688.57, DIA dropped 1.60% to 477.56, and QQQ decreased 0.83% to 626.53. Small caps fund IWM lost 1.26% to finish at 256.57. In other asset classes, crude oil fund USO declined 1.68% to 127.39, and long-term Treasuries fund TLT fell 0.01% to 82.33. Conversely, gold fund GLD posted gains, rising 1.12% to end the day at 339.13.",
  "headlines": [],
  "market_today": {
