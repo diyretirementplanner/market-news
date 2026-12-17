@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-17",
+ "markets": {},
+ "summary": "",
+ "headlines": [],
+ "market_today": {
+  "summary": "",
+  "events": [
+   {
+    "date": "2026-12-17",
+    "name": "FOMC Press Release"
+   },
+   {
+    "date": "2026-12-17",
+    "name": "New Residential Construction"
+   },
+   {
+    "date": "2026-12-17",
+    "name": "Unemployment Insurance Weekly Claims Report"
+   }
+  ],
+  "source": "tomorrow"
+ }
+}

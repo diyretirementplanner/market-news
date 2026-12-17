@@ -1,6 +1,31 @@
 {
  "date": "2026-12-16",
- "markets": {},
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 6974.08,
+   "prev": 6893.46
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 47916.42,
+   "prev": 47713.51
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 23448.5,
+   "prev": 23106.43
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 44591.69,
+   "prev": 43982.33
+  }
+ },
  "summary": "Major US market ETFs finished higher today. SPY gained 1.10% to close at 696.15, QQQ rose 1.98% to 638.94, DIA added 0.39% to 479.43, and IWM increased 0.77% to 258.54. Among other tracked assets, USO climbed 3.89% to 132.34, while GLD fell 1.19% to 335.09 and TLT dropped 0.84% to end at 81.64.",
  "headlines": [],
  "market_today": {
