@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
  "markets": {},
- "summary": "",
+ "summary": "US equity funds closed higher, with QQQ (Nasdaq-100) rising 4.45% to 667.39, SPY (S&P 500) advancing 3.30% to 719.14, IWM (Russell 2000 small caps) gaining 2.47% to 264.92, and DIA (Dow Jones Industrials) increasing 2.25% to 490.23. Commodities also posted gains, as USO (Crude oil) climbed 2.78% to 136.02 and GLD (Gold) added 1.22% to finish at 339.19. Meanwhile, TLT (Long-term Treasuries) fell 1.30% to close at 80.58.",
  "headlines": [],
  "market_today": {
   "summary": "",
@@ -85,5 +85,6 @@
    "pct": -1.2984,
    "prev": 81.64
   }
- ]
+ ],
+ "news_tone": 50
 }
