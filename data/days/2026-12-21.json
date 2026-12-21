@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-21",
+ "markets": {},
+ "summary": "",
+ "headlines": [],
+ "market_today": {
+  "summary": "Following declines across major equity indexes, an increase in the VIX to 26.23, and market sentiment registering extreme fear at 7/100, investors may watch ongoing themes surrounding inflation and Federal Reserve policy. With Fed officials expressing concern that inflation is getting worse and advocating for further rate hikes, market attention may focus on scheduled central bank communications, which include several FOMC Press Releases.\n\nThe scheduled releases matter because they provide broad measurements of economic growth, consumer activity, housing, and employment conditions. The upcoming calendar includes Gross Domestic Product, Gross Domestic Product by Industry, Gross Domestic Product by State, and Debt to Gross Domestic Product Ratios. Scheduled releases also track consumer and real estate metrics through Monthly State Retail Sales, Personal Income and Outlays, New Residential Construction, and New Residential Sales, while labor updates will arrive through the Unemployment Insurance Weekly Claims Report and the State Unemployment Insurance Weekly Claims Report.",
+  "events": [
+   {
+    "date": "2026-12-21",
+    "name": "FOMC Press Release"
+   }
+  ],
+  "source": "ahead"
+ }
+}
