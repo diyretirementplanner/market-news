@@ -1,6 +1,25 @@
 {
  "date": "2026-12-21",
- "markets": {},
+ "markets": {
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 49799.83,
+   "prev": 49574.63
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 25017.28,
+   "prev": 24888.18
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 44811.71,
+   "prev": 44995.99
+  }
+ },
  "summary": "",
  "headlines": [],
  "market_today": {

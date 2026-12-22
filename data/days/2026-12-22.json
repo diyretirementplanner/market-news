@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-22",
+ "markets": {},
+ "summary": "",
+ "headlines": [],
+ "market_today": {
+  "summary": "",
+  "events": [
+   {
+    "date": "2026-12-22",
+    "name": "FOMC Press Release"
+   },
+   {
+    "date": "2026-12-22",
+    "name": "Monthly State Retail Sales"
+   }
+  ],
+  "source": "tomorrow"
+ }
+}
