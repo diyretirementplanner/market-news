@@ -1,7 +1,7 @@
 {
  "date": "2026-12-22",
  "markets": {},
- "summary": "",
+ "summary": "In today's market session, SPY fell 0.38% to close at 728.70, QQQ declined 1.30% to 669.19, DIA slipped 0.05% to 497.12, and IWM lost 0.75% to 265.58. Among other tracked assets, GLD dropped 0.49% to 329.68 and TLT fell 0.12% to 79.88. USO advanced, rising 3.37% to finish at 142.59.",
  "headlines": [],
  "market_today": {
   "summary": "",
@@ -81,5 +81,6 @@
    "pct": -0.125,
    "prev": 79.98
   }
- ]
+ ],
+ "news_tone": 50
 }
