@@ -16,5 +16,70 @@
    }
   ],
   "source": "tomorrow"
- }
+ },
+ "etfs": [
+  {
+   "s": "SPY",
+   "tracks": "S&P 500",
+   "name": "SPDR S&P 500 ETF Trust",
+   "price": 728.7,
+   "chg": -2.78,
+   "pct": -0.3801,
+   "prev": 731.48
+  },
+  {
+   "s": "QQQ",
+   "tracks": "Nasdaq-100",
+   "name": "Invesco QQQ Trust",
+   "price": 669.19,
+   "chg": -8.8,
+   "pct": -1.298,
+   "prev": 677.99
+  },
+  {
+   "s": "DIA",
+   "tracks": "Dow Jones Industrials",
+   "name": "SPDR Dow Jones Industrial Average ETF",
+   "price": 497.12,
+   "chg": -0.26,
+   "pct": -0.0523,
+   "prev": 497.38
+  },
+  {
+   "s": "IWM",
+   "tracks": "Small caps (Russell 2000)",
+   "name": "iShares Russell 2000 ETF",
+   "price": 265.58,
+   "chg": -2.01,
+   "pct": -0.7511,
+   "prev": 267.59
+  },
+  {
+   "s": "GLD",
+   "tracks": "Gold",
+   "name": "SPDR Gold Shares",
+   "price": 329.68,
+   "chg": -1.61,
+   "pct": -0.486,
+   "prev": 331.29
+  },
+  {
+   "s": "USO",
+   "tracks": "Crude oil",
+   "name": "United States Oil Fund",
+   "price": 142.59,
+   "chg": 4.65,
+   "pct": 3.371,
+   "prev": 137.94
+  },
+  {
+   "s": "TLT",
+   "tracks": "Long-term Treasuries",
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "price": 79.88,
+   "chg": -0.1,
+   "pct": -0.125,
+   "prev": 79.98
+  }
+ ]
 }
