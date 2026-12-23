@@ -1,6 +1,31 @@
 {
  "date": "2026-12-22",
- "markets": {},
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 7318.07,
+   "prev": 7349.16
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 49781.23,
+   "prev": 49799.83
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 24745.98,
+   "prev": 25017.28
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 47403.4,
+   "prev": 47976.41
+  }
+ },
  "summary": "In today's market session, SPY fell 0.38% to close at 728.70, QQQ declined 1.30% to 669.19, DIA slipped 0.05% to 497.12, and IWM lost 0.75% to 265.58. Among other tracked assets, GLD dropped 0.49% to 329.68 and TLT fell 0.12% to 79.88. USO advanced, rising 3.37% to finish at 142.59.",
  "headlines": [],
  "market_today": {

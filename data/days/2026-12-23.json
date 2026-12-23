@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-23",
+ "markets": {},
+ "summary": "",
+ "headlines": [],
+ "market_today": {
+  "summary": "",
+  "events": [
+   {
+    "date": "2026-12-23",
+    "name": "Debt to Gross Domestic Product Ratios"
+   },
+   {
+    "date": "2026-12-23",
+    "name": "FOMC Press Release"
+   },
+   {
+    "date": "2026-12-23",
+    "name": "Gross Domestic Product"
+   },
+   {
+    "date": "2026-12-23",
+    "name": "Gross Domestic Product by Industry"
+   },
+   {
+    "date": "2026-12-23",
+    "name": "Gross Domestic Product by State"
+   },
+   {
+    "date": "2026-12-23",
+    "name": "New Residential Construction"
+   },
+   {
+    "date": "2026-12-23",
+    "name": "New Residential Sales"
+   },
+   {
+    "date": "2026-12-23",
+    "name": "Personal Income and Outlays"
+   }
+  ],
+  "source": "tomorrow"
+ }
+}
