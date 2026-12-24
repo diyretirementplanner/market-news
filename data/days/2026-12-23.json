@@ -1,6 +1,31 @@
 {
  "date": "2026-12-23",
- "markets": {},
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 7378.44,
+   "prev": 7318.07
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 50106.46,
+   "prev": 49781.23
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 25028.96,
+   "prev": 24745.98
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 46886.18,
+   "prev": 47002.85
+  }
+ },
  "summary": "",
  "headlines": [],
  "market_today": {
