@@ -1,7 +1,7 @@
 {
  "date": "2026-12-25",
  "markets": {},
- "summary": "",
+ "summary": "Major market ETFs finished unchanged on the day. The S&P 500 tracking fund SPY closed at 740.23 (+0.00%), the Nasdaq-100 fund QQQ at 680.84 (+0.00%), and the Dow Jones Industrials fund DIA at 504.53 (+0.00%). Small caps fund IWM closed at 268.07 (+0.00%). Gold ETF GLD finished at 332.44 (+0.00%), crude oil fund USO ended at 136.02 (+0.00%), and long-term Treasuries fund TLT closed at 79.67 (+0.00%).",
  "headlines": [],
  "market_today": {
   "summary": "",
@@ -16,5 +16,71 @@
    }
   ],
   "source": "tomorrow"
- }
+ },
+ "etfs": [
+  {
+   "s": "SPY",
+   "tracks": "S&P 500",
+   "name": "SPDR S&P 500 ETF Trust",
+   "price": 740.23,
+   "chg": 0.0,
+   "pct": 0.0,
+   "prev": 740.23
+  },
+  {
+   "s": "QQQ",
+   "tracks": "Nasdaq-100",
+   "name": "Invesco QQQ Trust",
+   "price": 680.84,
+   "chg": 0.0,
+   "pct": 0.0,
+   "prev": 680.84
+  },
+  {
+   "s": "DIA",
+   "tracks": "Dow Jones Industrials",
+   "name": "SPDR Dow Jones Industrial Average ETF",
+   "price": 504.53,
+   "chg": 0.0,
+   "pct": 0.0,
+   "prev": 504.53
+  },
+  {
+   "s": "IWM",
+   "tracks": "Small caps (Russell 2000)",
+   "name": "iShares Russell 2000 ETF",
+   "price": 268.07,
+   "chg": 0.0,
+   "pct": 0.0,
+   "prev": 268.07
+  },
+  {
+   "s": "GLD",
+   "tracks": "Gold",
+   "name": "SPDR Gold Shares",
+   "price": 332.44,
+   "chg": 0.0,
+   "pct": 0.0,
+   "prev": 332.44
+  },
+  {
+   "s": "USO",
+   "tracks": "Crude oil",
+   "name": "United States Oil Fund",
+   "price": 136.02,
+   "chg": 0.0,
+   "pct": 0.0,
+   "prev": 136.02
+  },
+  {
+   "s": "TLT",
+   "tracks": "Long-term Treasuries",
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "price": 79.67,
+   "chg": 0.0,
+   "pct": 0.0,
+   "prev": 79.67
+  }
+ ],
+ "news_tone": 50
 }
