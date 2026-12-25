@@ -1,6 +1,25 @@
 {
  "date": "2026-12-24",
- "markets": {},
+ "markets": {
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 50539.15,
+   "prev": 50106.46
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 25187.15,
+   "prev": 25028.96
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 49359.4,
+   "prev": 49181.35
+  }
+ },
  "summary": "U.S. equity markets posted gains, with DIA rising 0.87% to 504.53, SPY increasing 0.79% to 740.23, QQQ gaining 0.53% to 680.84, and IWM advancing 0.49% to 268.07. In commodities and fixed income, GLD closed up 0.34% at 332.44, while TLT declined 0.28% to 79.67 and USO dropped 1.05% to end at 136.02.",
  "headlines": [],
  "market_today": {
