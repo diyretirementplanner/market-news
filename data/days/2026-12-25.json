@@ -1,6 +1,13 @@
 {
  "date": "2026-12-25",
- "markets": {},
+ "markets": {
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 49840.91,
+   "prev": 49873.28
+  }
+ },
  "summary": "Major market ETFs finished unchanged on the day. The S&P 500 tracking fund SPY closed at 740.23 (+0.00%), the Nasdaq-100 fund QQQ at 680.84 (+0.00%), and the Dow Jones Industrials fund DIA at 504.53 (+0.00%). Small caps fund IWM closed at 268.07 (+0.00%). Gold ETF GLD finished at 332.44 (+0.00%), crude oil fund USO ended at 136.02 (+0.00%), and long-term Treasuries fund TLT closed at 79.67 (+0.00%).",
  "headlines": [],
  "market_today": {

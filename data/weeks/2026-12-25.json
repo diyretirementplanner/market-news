@@ -1,0 +1,49 @@
+{
+ "week_ending": "2026-12-25",
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 7378.44,
+   "prev": 7301.33
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 50539.15,
+   "prev": 49574.63
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 25187.15,
+   "prev": 24888.18
+  },
+  "vix": {
+   "label": "VIX",
+   "kind": "price",
+   "close": 15.68,
+   "prev": 17.39
+  },
+  "us10y": {
+   "label": "10-year Treasury yield",
+   "kind": "yield",
+   "close": 5.02,
+   "prev": 4.98
+  },
+  "wti": {
+   "label": "WTI crude ($/bbl)",
+   "kind": "price",
+   "close": 86.64,
+   "prev": 83.67
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 49840.91,
+   "prev": 47045.29
+  }
+ },
+ "summary": "",
+ "headlines": []
+}
