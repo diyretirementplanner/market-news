@@ -1,0 +1,26 @@
+{
+ "week_start": "2026-12-28",
+ "events": [
+  {
+   "date": "2026-12-28",
+   "name": "FOMC Press Release"
+  },
+  {
+   "date": "2026-12-29",
+   "name": "FOMC Press Release"
+  },
+  {
+   "date": "2026-12-30",
+   "name": "FOMC Press Release"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "FOMC Press Release"
+  },
+  {
+   "date": "2026-12-31",
+   "name": "Unemployment Insurance Weekly Claims Report"
+  }
+ ],
+ "summary": ""
+}
