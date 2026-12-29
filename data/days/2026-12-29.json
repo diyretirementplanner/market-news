@@ -1,7 +1,7 @@
 {
  "date": "2026-12-29",
  "markets": {},
- "summary": "",
+ "summary": "Major US ETFs closed lower across the board today. SPY declined 0.31% to finish at 736.27, QQQ dropped 0.58% to 674.72, and DIA slipped 0.06% to 503.80. Small caps tracked by IWM lost 0.24% to end at 266.58. Commodities also saw declines, with GLD down 1.45% to 324.24 and USO falling 1.75% to 133.13. Long-term Treasuries tracked by TLT decreased 0.28% to close at 79.45.",
  "headlines": [],
  "market_today": {
   "summary": "",
@@ -12,5 +12,71 @@
    }
   ],
   "source": "tomorrow"
- }
+ },
+ "etfs": [
+  {
+   "s": "SPY",
+   "tracks": "S&P 500",
+   "name": "SPDR S&P 500 ETF Trust",
+   "price": 736.27,
+   "chg": -2.31,
+   "pct": -0.3128,
+   "prev": 738.58
+  },
+  {
+   "s": "QQQ",
+   "tracks": "Nasdaq-100",
+   "name": "Invesco QQQ Trust",
+   "price": 674.72,
+   "chg": -3.95,
+   "pct": -0.582,
+   "prev": 678.67
+  },
+  {
+   "s": "DIA",
+   "tracks": "Dow Jones Industrials",
+   "name": "SPDR Dow Jones Industrial Average ETF",
+   "price": 503.8,
+   "chg": -0.28,
+   "pct": -0.0555,
+   "prev": 504.08
+  },
+  {
+   "s": "IWM",
+   "tracks": "Small caps (Russell 2000)",
+   "name": "iShares Russell 2000 ETF",
+   "price": 266.58,
+   "chg": -0.63,
+   "pct": -0.2358,
+   "prev": 267.21
+  },
+  {
+   "s": "GLD",
+   "tracks": "Gold",
+   "name": "SPDR Gold Shares",
+   "price": 324.24,
+   "chg": -4.78,
+   "pct": -1.4528,
+   "prev": 329.02
+  },
+  {
+   "s": "USO",
+   "tracks": "Crude oil",
+   "name": "United States Oil Fund",
+   "price": 133.13,
+   "chg": -2.37,
+   "pct": -1.7491,
+   "prev": 135.5
+  },
+  {
+   "s": "TLT",
+   "tracks": "Long-term Treasuries",
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "price": 79.45,
+   "chg": -0.22,
+   "pct": -0.2761,
+   "prev": 79.67
+  }
+ ],
+ "news_tone": 50
 }
