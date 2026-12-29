@@ -1,6 +1,25 @@
 {
  "date": "2026-12-28",
- "markets": {},
+ "markets": {
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 50481.92,
+   "prev": 50539.15
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 25090.63,
+   "prev": 25187.15
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 48806.21,
+   "prev": 48964.52
+  }
+ },
  "summary": "Major US market exchange-traded funds declined across most categories, while long-term Treasuries closed unchanged. SPY fell 0.22% to finish at 738.58, and DIA edged down 0.09% to 504.08. Both QQQ and IWM decreased by 0.32%, settling at 678.67 and 267.21, respectively. In commodities, USO slipped 0.38% to 135.50, while GLD dropped 1.03% to 329.02. TLT finished flat at 79.67 with a 0.00% change on the day.",
  "headlines": [],
  "market_today": {
