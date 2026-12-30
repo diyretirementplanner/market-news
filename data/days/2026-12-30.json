@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
  "markets": {},
- "summary": "",
+ "summary": "US markets closed lower across major funds today. SPY fell 0.90% to close at 729.61, QQQ dropped 0.75% to 669.63, and DIA declined 0.99% to 498.80. Small caps saw steeper losses, with IWM decreasing 1.55% to 262.45. Commodities also retreated, as USO dropped 2.12% to 130.31 and GLD slid 0.62% to 322.23. Long-term Treasuries tracked by TLT fell 0.35% to finish at 79.17.",
  "headlines": [],
  "market_today": {
   "summary": "",
@@ -77,5 +77,6 @@
    "pct": -0.3524,
    "prev": 79.45
   }
- ]
+ ],
+ "news_tone": 50
 }
