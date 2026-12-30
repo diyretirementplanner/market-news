@@ -1,6 +1,31 @@
 {
  "date": "2026-12-29",
- "markets": {},
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 7393.4,
+   "prev": 7418.97
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 50455.94,
+   "prev": 50481.92
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 24936.33,
+   "prev": 25090.63
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 47982.14,
+   "prev": 48029.25
+  }
+ },
  "summary": "Major US ETFs closed lower across the board today. SPY declined 0.31% to finish at 736.27, QQQ dropped 0.58% to 674.72, and DIA slipped 0.06% to 503.80. Small caps tracked by IWM lost 0.24% to end at 266.58. Commodities also saw declines, with GLD down 1.45% to 324.24 and USO falling 1.75% to 133.13. Long-term Treasuries tracked by TLT decreased 0.28% to close at 79.45.",
  "headlines": [],
  "market_today": {

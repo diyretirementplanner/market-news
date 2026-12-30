@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-30",
+ "markets": {},
+ "summary": "",
+ "headlines": [],
+ "market_today": {
+  "summary": "",
+  "events": [
+   {
+    "date": "2026-12-30",
+    "name": "FOMC Press Release"
+   }
+  ],
+  "source": "tomorrow"
+ }
+}
