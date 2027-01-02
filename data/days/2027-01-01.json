@@ -1,6 +1,13 @@
 {
  "date": "2027-01-01",
- "markets": {},
+ "markets": {
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 46850.35,
+   "prev": 47320.01
+  }
+ },
  "summary": "",
  "headlines": [],
  "market_today": {

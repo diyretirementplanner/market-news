@@ -1,0 +1,49 @@
+{
+ "week_ending": "2027-01-01",
+ "markets": {
+  "sp500": {
+   "label": "S&P 500",
+   "kind": "index",
+   "close": 7331.44,
+   "prev": 7430.93
+  },
+  "dow": {
+   "label": "Dow Jones",
+   "kind": "index",
+   "close": 49520.78,
+   "prev": 50539.15
+  },
+  "nasdaq": {
+   "label": "Nasdaq Composite",
+   "kind": "index",
+   "close": 24493.17,
+   "prev": 25187.15
+  },
+  "vix": {
+   "label": "VIX",
+   "kind": "price",
+   "close": 16.82,
+   "prev": 14.82
+  },
+  "us10y": {
+   "label": "10-year Treasury yield",
+   "kind": "yield",
+   "close": 5.06,
+   "prev": 5.04
+  },
+  "wti": {
+   "label": "WTI crude ($/bbl)",
+   "kind": "price",
+   "close": 80.9,
+   "prev": 83.18
+  },
+  "btc": {
+   "label": "Bitcoin ($)",
+   "kind": "price",
+   "close": 46850.35,
+   "prev": 49303.86
+  }
+ },
+ "summary": "",
+ "headlines": []
+}
